@@ -18,4 +18,12 @@ public class EnemyCar : CarController
 
         m_SteeringInput = dir.x;
     }
+
+	private void OnCollisionEnter2D(Collision2D collision)
+	{
+		if (collision.gameObject.TryGetComponent<PlayerCar>(out var player))
+		{
+            player.DoBullshit();
+		}
+	}
 }

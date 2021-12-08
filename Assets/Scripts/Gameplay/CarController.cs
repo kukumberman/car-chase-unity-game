@@ -25,7 +25,7 @@ public abstract class CarController : MonoBehaviour
 
         m_Rigidbody.rotation -= m_SteeringInput * m_TurnSpeed;
 
-        Vector2 dir = transform.up * m_Speed * m_AccelerationInput * Time.fixedDeltaTime;
-        m_Rigidbody.MovePosition(m_Rigidbody.position + dir);
+        Vector2 dir = transform.up * m_Speed * m_AccelerationInput;
+        m_Rigidbody.MovePosition(m_Rigidbody.position + dir * Time.fixedDeltaTime);
     }
 }
