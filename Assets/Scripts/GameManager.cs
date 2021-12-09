@@ -1,15 +1,86 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System;
+using System.IO;
 using UnityEngine;
+
+[Serializable]
+public class SaveData
+{
+	public int Money = 0;
+	public List<string> OpenedCarsIds = new List<string>();
+	public string SelectedCarId = "";
+}
 
 public class GameManager : Singleton<GameManager>
 {
-    public CarItem SelectedCar = null;
+	public event Action OnSaveLoaded = null;
 
+	[SerializeField] private int m_MoneyStartAmount = 50;
+
+    public CarItem SelectedCar = null;
     public CarDatabase CarDatabase = null;
+
+	public Var<int> Money = new Var<int>();
+
+	private SaveData m_SaveData = new SaveData();
+
+	public SaveData SaveData => m_SaveData;
+
+	private const string LOCAL_SAVE_KEY = "SAVE_DATA.json";
 
 	private void Start()
 	{
-		// todo: selected from save
+		if (LoadSave())
+		{
+			Money.Value = m_SaveData.Money;
+		}
+		else
+		{
+			Money.Value = m_MoneyStartAmount;
+			m_SaveData.OpenedCarsIds.Add(SelectedCar.Id);
+			m_SaveData.SelectedCarId = SelectedCar.Id;
+		}
+
+		SelectedCar = CarDatabase.Items.Find(c => c.Id == m_SaveData.SelectedCarId) ?? CarDatabase.Items[0];
+
+		OnSaveLoaded?.Invoke();
+	}
+
+	public bool IsCarOpened(string id)
+	{
+		return m_SaveData.OpenedCarsIds.Contains(id);
+	}
+
+	public void SelectCar(CarItem car)
+	{
+		SelectedCar = car;
+		m_SaveData.SelectedCarId = car.Id;
+	}
+
+	public void Save()
+	{
+		m_SaveData.Money = Money.Value;
+
+#if UNITY_EDITOR
+		string json = JsonUtility.ToJson(m_SaveData, true);
+		string path = Path.Combine(Application.persistentDataPath, LOCAL_SAVE_KEY);
+		File.WriteAllText(path, json);
+#endif
+	}
+
+	private bool LoadSave()
+	{
+#if UNITY_EDITOR
+		
+		string path = Path.Combine(Application.persistentDataPath, LOCAL_SAVE_KEY);
+		if (File.Exists(path))
+		{
+			string json = File.ReadAllText(path);
+			m_SaveData = JsonUtility.FromJson<SaveData>(json);
+			return true;
+		}
+#endif
+		return false;
 	}
 }
