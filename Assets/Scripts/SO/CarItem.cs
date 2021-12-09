@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "[Car Item]", menuName ="SO/Car Item")]
-
 public class CarItem : ScriptableObject
 {
     public string Id;
@@ -11,5 +10,5 @@ public class CarItem : ScriptableObject
     public int Health;
     public Sprite Sprite;
     public GameObject Prefab;
-    public Vector3 TrailPosition;
+    public Vector2 TrailPosition;
 }
