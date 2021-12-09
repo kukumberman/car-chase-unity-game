@@ -4,13 +4,16 @@ using UnityEngine;
 
 public abstract class CarController : MonoBehaviour
 {
+    [Header("Car Controller")]
     [SerializeField] protected float m_TurnSpeed = 5;
     [SerializeField] protected float m_Speed = 10;
+
+    public Var<int> CurrentHealth = new Var<int>();
 
     protected float m_AccelerationInput = 1;
     protected float m_SteeringInput = 0;
 
-    private Rigidbody2D m_Rigidbody = null;
+    protected Rigidbody2D m_Rigidbody = null;
 
     private void Awake()
     {
@@ -19,8 +22,15 @@ public abstract class CarController : MonoBehaviour
 
     protected abstract void Move();
 
+    public virtual void OnCollision()
+	{
+        CurrentHealth.Value -= 1;
+	}
+
     private void FixedUpdate()
     {
+        if (CurrentHealth.Value == 0) return;
+
         Move();
 
         m_Rigidbody.rotation -= m_SteeringInput * m_TurnSpeed;

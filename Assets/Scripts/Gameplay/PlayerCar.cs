@@ -8,6 +8,21 @@ public class PlayerCar : CarController
 
 	private float bullshitHorizontal = 0;
 
+	private void OnEnable()
+	{
+		GameManager.Instance.OnSaveLoaded += Instance_OnSaveLoaded;
+	}
+
+	private void OnDisable()
+	{
+		GameManager.Instance.OnSaveLoaded -= Instance_OnSaveLoaded;
+	}
+
+	private void Instance_OnSaveLoaded()
+	{
+		CurrentHealth.Value = GameManager.Instance.SelectedCar.Health;
+	}
+
 	protected override void Move()
 	{
 		float horizontal = Input.GetAxis("Horizontal");
@@ -18,8 +33,10 @@ public class PlayerCar : CarController
 		bullshitTimer = Mathf.Max(0, bullshitTimer - Time.deltaTime);
     }
 
-	public void DoBullshit()
+	public override void OnCollision()
 	{
+		base.OnCollision();
+
 		bullshitTimer = 1;
 		bullshitHorizontal = Random.Range(0, 2) == 0 ? -1 : 1;
 	}
