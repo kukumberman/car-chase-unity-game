@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bca92a9ba7428e544b3dd93a56bb5d01, type: 3}
+  m_Name: '[Car Item] 5'
+  m_EditorClassIdentifier: 
+  Id: BLUE_CAR
+  Price: 100
+  Health: 3
+  Sprite: {fileID: 21300000, guid: 8b79fe2e00cd0f74fa2c1b3ea931fc82, type: 3}
+  Prefab: {fileID: 1377131518579146909, guid: 3845ebd9f4cad3a408136b096dec1ffb, type: 3}
+  TrailPosition: {x: 0, y: 0, z: 0}
