@@ -5,13 +5,12 @@ using UnityEngine;
 public class EnemyCar : CarController
 {
     [Header("Enemy Car")]
+    [SerializeField] private bool m_RandomizeDriving = false;
     [SerializeField] private int m_StartHealth = 2;
 
     private Transform m_Target = null;
 
     private Vector3 m_ChasePoint = Vector3.zero;
-
-    private float m_LastTimeDamaged = 0;
 
     private void Start()
     {
@@ -24,11 +23,13 @@ public class EnemyCar : CarController
 
     private IEnumerator ChasePointRoutine()
 	{
-        var wait = new WaitForSeconds(0.5f);
+        var wait = new WaitForSeconds(0.2f);
+
+        float maxOffset = 0.5f;
 
         while (true)
 		{
-            Vector3 offset = m_Target.right * Random.Range(-1f, 1f);
+            Vector3 offset = m_RandomizeDriving ? m_Target.right * Random.Range(-maxOffset, maxOffset) : Vector3.zero;
             m_ChasePoint = m_Target.position + offset;
 
             yield return wait;
@@ -43,25 +44,38 @@ public class EnemyCar : CarController
         m_SteeringInput = dir.x;
     }
 
-	public override void OnCollision()
+    private void OnDeath()
+	{
+        m_Rigidbody.bodyType = RigidbodyType2D.Static;
+        Destroy(gameObject);
+        // todo: spawn particle
+    }
+
+    public override void OnCollision()
 	{
         base.OnCollision();
 
         if (CurrentHealth.Value == 0)
 		{
-            m_Rigidbody.bodyType = RigidbodyType2D.Static;
-		}
+            OnDeath();
+        }
     }
 
 	private void OnCollisionEnter2D(Collision2D collision)
 	{
 		if (collision.gameObject.TryGetComponent<CarController>(out var car))
 		{
-            float velocity = collision.relativeVelocity.magnitude;
-
-            if (velocity < 10) return;
-
             car.OnCollision();
+
+            if (car is PlayerCar)
+			{
+                OnCollision();
+			}
 		}
+	}
+
+	private void OnDrawGizmos()
+	{
+        Gizmos.DrawWireSphere(m_ChasePoint, 0.1f);
 	}
 }

@@ -9,19 +9,28 @@ public class GameplayCarVisual : MonoBehaviour
 
     [SerializeField] private GameObject m_CurrentCar = null;
 
-    private void Start()
-    {
-        CarItem car = GameManager.Instance.SelectedCar;
+	private void OnEnable()
+	{
+		GameManager.Instance.OnSaveLoaded += Instance_OnSaveLoaded;
+	}
 
-        if (m_CurrentCar)
+	private void OnDisable()
+	{
+		GameManager.Instance.OnSaveLoaded -= Instance_OnSaveLoaded;
+	}
+
+	private void Instance_OnSaveLoaded()
+	{
+		CarItem car = GameManager.Instance.SelectedCar;
+
+		if (m_CurrentCar)
 		{
-            Destroy(m_CurrentCar);
-
+			Destroy(m_CurrentCar);
 		}
 
-        m_CurrentCar = Instantiate(car.Prefab, transform);
+		m_CurrentCar = Instantiate(car.Prefab, transform);
 
-        m_TrailLeft.localPosition = new Vector2(-car.TrailPosition.x, car.TrailPosition.y);
-        m_TrailRight.localPosition = car.TrailPosition;
-    }
+		m_TrailLeft.localPosition = new Vector2(-car.TrailPosition.x, car.TrailPosition.y);
+		m_TrailRight.localPosition = car.TrailPosition;
+	}
 }

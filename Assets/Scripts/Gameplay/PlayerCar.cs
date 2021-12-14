@@ -35,9 +35,24 @@ public class PlayerCar : CarController
 
 	public override void OnCollision()
 	{
-		base.OnCollision();
+		if (CurrentHealth.Value > 0)
+		{
+			base.OnCollision();
+		}
+
+		if (CurrentHealth.Value == 0)
+		{
+			OnDeath();
+			return;
+		}
 
 		bullshitTimer = 1;
 		bullshitHorizontal = Random.Range(0, 2) == 0 ? -1 : 1;
+	}
+
+	private void OnDeath()
+	{
+		m_AccelerationInput = 0;
+		m_Rigidbody.bodyType = RigidbodyType2D.Static;
 	}
 }
