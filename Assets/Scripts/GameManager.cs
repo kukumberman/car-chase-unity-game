@@ -25,6 +25,10 @@ public class GameManager : Singleton<GameManager>
 
 	private SaveData m_SaveData = new SaveData();
 
+	private bool m_IsLoaded = false;
+
+	public bool IsLoaded => m_IsLoaded;
+
 	public SaveData SaveData => m_SaveData;
 
 	private const string LOCAL_SAVE_KEY = "SAVE_DATA.json";
@@ -45,6 +49,8 @@ public class GameManager : Singleton<GameManager>
 		SelectedCar = CarDatabase.Items.Find(c => c.Id == m_SaveData.SelectedCarId) ?? CarDatabase.Items[0];
 
 		OnSaveLoaded?.Invoke();
+
+		m_IsLoaded = true;
 	}
 
 	public bool IsCarOpened(string id)

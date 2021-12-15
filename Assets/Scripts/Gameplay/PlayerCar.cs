@@ -8,6 +8,14 @@ public class PlayerCar : CarController
 
 	private float bullshitHorizontal = 0;
 
+	private void Start()
+	{
+		if (GameManager.Instance.IsLoaded)
+		{
+			SyncHealth();
+		}
+	}
+
 	private void OnEnable()
 	{
 		GameManager.Instance.OnSaveLoaded += Instance_OnSaveLoaded;
@@ -19,6 +27,11 @@ public class PlayerCar : CarController
 	}
 
 	private void Instance_OnSaveLoaded()
+	{
+		SyncHealth();
+	}
+
+	private void SyncHealth()
 	{
 		CurrentHealth.Value = GameManager.Instance.SelectedCar.Health;
 	}

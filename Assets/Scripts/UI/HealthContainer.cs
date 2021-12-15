@@ -13,8 +13,15 @@ public class HealthContainer : MonoBehaviour
 
 	private void Awake()
 	{
-		m_ElementsParent.DestoryChilds();
 		m_Player = FindObjectOfType<PlayerCar>();
+	}
+
+	private void Start()
+	{
+		if (GameManager.Instance.IsLoaded)
+		{
+			SpawnElements();
+		}
 	}
 
 	private void OnEnable()
@@ -41,6 +48,8 @@ public class HealthContainer : MonoBehaviour
 
 	private void SpawnElements()
 	{
+		m_ElementsParent.DestoryChilds();
+
 		int maxHp = GameManager.Instance.SelectedCar.Health;
 
 		m_Elements = new HealthElement[maxHp];

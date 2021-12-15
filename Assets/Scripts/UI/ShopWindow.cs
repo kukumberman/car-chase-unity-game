@@ -5,10 +5,24 @@ using UnityEngine.UI;
 
 public class ShopWindow : MonoBehaviour
 {
+	[SerializeField] private GameObject m_Content = null;
     [SerializeField] private Image m_CarImage = null;
 	[SerializeField] private ShopBuyButton m_BuyButton = null;
 
 	private int m_Index = 0;
+
+	private void Awake()
+	{
+		if (GameManager.Instance.IsLoaded)
+		{
+			UpdateInitial();
+		}
+	}
+
+	private void Start()
+	{
+		m_Content.SetActive(false);
+	}
 
 	private void OnEnable()
 	{
