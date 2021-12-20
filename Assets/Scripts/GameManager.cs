@@ -10,6 +10,7 @@ public class SaveData
 	public int Money = 0;
 	public List<string> OpenedCarsIds = new List<string>();
 	public string SelectedCarId = "";
+	public long LastTimeRewardedVideoWatched = 0;
 }
 
 public class GameManager : Singleton<GameManager>
