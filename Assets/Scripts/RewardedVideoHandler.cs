@@ -44,7 +44,7 @@ public class RewardedVideoHandler : MonoBehaviour
 
 	public void ClickHandler()
 	{
-		m_SDK.ShowRewardedAd(REWARDED_ID);
+		m_SDK.ShowRewardedAdv(REWARDED_ID);
 	}
 
 	private void M_SDK_OnRewardedAdvWatched(string id)

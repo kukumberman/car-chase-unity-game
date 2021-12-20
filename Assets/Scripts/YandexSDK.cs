@@ -127,7 +127,7 @@ public class YandexSDK : Singleton<YandexSDK>
 #endif
     }
 
-    public void ShowFullscreenAd()
+    public void ShowInterstitialAdv()
     {
 #if UNITY_EDITOR
         Debug.Log("Initiator: ShowFullscreenAd");
@@ -136,7 +136,7 @@ public class YandexSDK : Singleton<YandexSDK>
 #endif
     }
 
-    public void ShowRewardedAd(string id)
+    public void ShowRewardedAdv(string id)
     {
 #if UNITY_EDITOR
         OnRewardedAdWatched(id);
