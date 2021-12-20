@@ -17,4 +17,4 @@ MonoBehaviour:
   Health: 3
   Sprite: {fileID: 21300000, guid: 166a6535783b12a409c906f4b9f45123, type: 3}
   Prefab: {fileID: 5396287170117769919, guid: ea40ba5c8e90e7042804062fb52341fb, type: 3}
-  TrailPosition: {x: 0, y: 0, z: 0}
+  TrailPosition: {x: 0.25, y: -0.25}
