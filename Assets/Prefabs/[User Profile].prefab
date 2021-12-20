@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2494514398540853087}
+  - component: {fileID: 4280967619135879118}
   m_Layer: 5
   m_Name: '[User Profile]'
   m_TagString: Untagged
@@ -37,6 +38,19 @@ RectTransform:
   m_AnchoredPosition: {x: 50, y: -50}
   m_SizeDelta: {x: 150, y: 150}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &4280967619135879118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2494514398540853086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4450c10287702fa4198bb20d2a721940, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_NameLabel: {fileID: 2494514398751092639}
 --- !u!1 &2494514398751092625
 GameObject:
   m_ObjectHideFlags: 0

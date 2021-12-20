@@ -72,6 +72,8 @@ public class GameManager : Singleton<GameManager>
 		string json = JsonUtility.ToJson(m_SaveData, true);
 		string path = Path.Combine(Application.persistentDataPath, LOCAL_SAVE_KEY);
 		File.WriteAllText(path, json);
+#else
+		PlayerPrefs.SetString(LOCAL_SAVE_KEY, json);
 #endif
 	}
 
@@ -83,6 +85,13 @@ public class GameManager : Singleton<GameManager>
 		if (File.Exists(path))
 		{
 			string json = File.ReadAllText(path);
+			m_SaveData = JsonUtility.FromJson<SaveData>(json);
+			return true;
+		}
+#else
+		if (PlayerPrefs.HasKey(LOCAL_SAVE_KEY))
+		{
+			string json = PlayerPrefs.GetString(LOCAL_SAVE_KEY);
 			m_SaveData = JsonUtility.FromJson<SaveData>(json);
 			return true;
 		}

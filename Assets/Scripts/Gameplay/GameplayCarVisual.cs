@@ -43,7 +43,10 @@ public class GameplayCarVisual : MonoBehaviour
 
 		m_CurrentCar = Instantiate(car.Prefab, transform);
 
-		m_TrailLeft.localPosition = new Vector2(-car.TrailPosition.x, car.TrailPosition.y);
-		m_TrailRight.localPosition = car.TrailPosition;
+		if (m_TrailLeft && m_TrailRight)
+		{
+			m_TrailLeft.localPosition = new Vector2(-car.TrailPosition.x, car.TrailPosition.y);
+			m_TrailRight.localPosition = car.TrailPosition;
+		}
 	}
 }

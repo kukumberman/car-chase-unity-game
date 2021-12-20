@@ -4,17 +4,17 @@ using System;
 using System.Runtime.InteropServices;
 using UnityEngine;
 
-public class YandexSDK : MonoBehaviour
+public class YandexSDK : Singleton<YandexSDK>
 {
     public class OnPlayerScoreFetchedEventArgs
 	{
         public string TableName { get; }
-        public int Score { get; }
+        public LeaderboardEntry Entry { get; }
 
-        public OnPlayerScoreFetchedEventArgs(string tableName, int score)
+        public OnPlayerScoreFetchedEventArgs(string tableName, LeaderboardEntry enry)
 		{
             TableName = tableName;
-            Score = score;
+            Entry = enry;
 		}
 	}
 
@@ -35,23 +35,35 @@ public class YandexSDK : MonoBehaviour
         public List<LeaderboardEntry> entries = new List<LeaderboardEntry>();
     }
 
-
 	[Serializable]
-    public class LeaderboardEntry
+    public struct LeaderboardEntry
     {
         public string name;
         public int score;
+        public string uniqueId;
 
-        public LeaderboardEntry(string _name, int _score)
+        public LeaderboardEntry(string _name, int _score, string id)
 		{
             name = _name;
             score = _score;
-		}
+            uniqueId = id;
+        }
     }
 
-	#region External
+    [Serializable]
+    public class PlayerData
+	{
+        public string name;
+        public string uniqueId;
+        public string avatar;
+	}
 
-	[DllImport("__Internal")]
+    #region External
+
+    [DllImport("__Internal")]
+    private static extern void AuthPlayerEx();
+
+    [DllImport("__Internal")]
     private static extern void ShowInterstitialAdvEx();
 
     [DllImport("__Internal")]
@@ -66,11 +78,16 @@ public class YandexSDK : MonoBehaviour
     [DllImport("__Internal")]
     private static extern void SetLeaderboardScoreEx(string tableName, int score);
 
-	#endregion
+    [DllImport("__Internal")]
+    private static extern void OverridePlayerScoreEx(string tableName, int score);
 
-	#region Events
+    #endregion
 
-	public event Action<string> OnRewardedAdvWatched = null;
+    #region Events
+
+    public event Action OnPlayerAuthorized = null;
+
+    public event Action<string> OnRewardedAdvWatched = null;
 	public event Action<string> OnRewardedAdvOpen = null;
 	public event Action<string> OnRewardedAdvClosed = null;
 	public event Action<string> OnRewardedAdvError = null;
@@ -84,11 +101,33 @@ public class YandexSDK : MonoBehaviour
 
     #endregion
 
+    private bool m_IsPlayerAuthorized = false;
+
+    private PlayerData m_PlayerData = null;
+
+    public bool IsPlayerAuthorized => m_IsPlayerAuthorized;
+
+    public PlayerData Player => m_PlayerData;
+
     private Dictionary<string, int> m_DebugScoreTables = new Dictionary<string, int>();
 
 	#region Public
 
-	public void ShowFullscreenAd()
+    public void AuthorizePlayer()
+	{
+#if UNITY_EDITOR
+        PlayerData player = new PlayerData();
+        player.uniqueId = "146";
+        player.name = "Cucumber";
+        player.avatar = "todo";
+        string json = JsonUtility.ToJson(player);
+        HandlePlayerAuth(json);
+#elif UNITY_WEBGL
+        AuthPlayerEx();
+#endif
+    }
+
+    public void ShowFullscreenAd()
     {
 #if UNITY_EDITOR
         Debug.Log("Initiator: ShowFullscreenAd");
@@ -114,7 +153,7 @@ public class YandexSDK : MonoBehaviour
 
 		for (int i = 0; i < 10; i++)
 		{
-            LeaderboardEntry e = new LeaderboardEntry($"Dummy ${i}", 100 - i);
+            LeaderboardEntry e = new LeaderboardEntry($"Dummy ${i}", 100 - i, $"{i}");
             data.entries.Add(e);
 		}
 
@@ -132,10 +171,14 @@ public class YandexSDK : MonoBehaviour
         {
             m_DebugScoreTables[tableName] = 0;
         }
-
         int score = m_DebugScoreTables[tableName];
 
-        HandlePlayerScoreFetch(tableName, score);
+        LeaderboardEntry player = new LeaderboardEntry();
+        player.name = "Cucumber";
+        player.score = score;
+        player.uniqueId = "id_146";
+
+        HandlePlayerScoreFetch(tableName, player);
 #elif UNITY_WEBGL
         GetPlayerScoreEx(tableName);
 #endif
@@ -148,9 +191,24 @@ public class YandexSDK : MonoBehaviour
 		{
             m_DebugScoreTables[tableName] = 0;
         }
-        m_DebugScoreTables[tableName] = score;
+        if (score > m_DebugScoreTables[tableName])
+		{
+            m_DebugScoreTables[tableName] = score;
+		}
 #elif UNITY_WEBGL
         SetLeaderboardScoreEx(tableName, score);
+#endif
+    }
+
+    public void OverrideLeaderboardScore(string tableName, int score)
+	{
+#if UNITY_EDITOR
+        if (!m_DebugScoreTables.ContainsKey(tableName))
+        {
+            m_DebugScoreTables[tableName] = 0;
+        }
+#elif UNITY_WEBGL
+        OverridePlayerScoreEx(tableName, score);
 #endif
     }
 
@@ -208,10 +266,18 @@ public class YandexSDK : MonoBehaviour
         OnLeaderboardEntriesFetched?.Invoke(new OnLeaderboardEntriesFetchedEventArgs(data));
     }
 
-    private void HandlePlayerScoreFetch(string tableName, int score)
+    private void HandlePlayerScoreFetch(string tableName, LeaderboardEntry player)
 	{
-        OnPlayerScoreFetched?.Invoke(new OnPlayerScoreFetchedEventArgs(tableName, score));
+        OnPlayerScoreFetched?.Invoke(new OnPlayerScoreFetchedEventArgs(tableName, player));
     }
 
 	#endregion
+
+    private void HandlePlayerAuth(string json)
+	{
+        // todo: player texture
+        m_PlayerData = JsonUtility.FromJson<PlayerData>(json);
+        m_IsPlayerAuthorized = true;
+        OnPlayerAuthorized?.Invoke();
+	}
 }

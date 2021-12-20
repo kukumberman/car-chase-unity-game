@@ -15,6 +15,8 @@ public class ScoreHandler : MonoBehaviour
 
 	private PlayerCar m_Player = null;
 
+	[SerializeField] private string m_TableName = "ScoreTable";
+
 	private void Awake()
 	{
 		m_Player = FindObjectOfType<PlayerCar>();
@@ -41,7 +43,9 @@ public class ScoreHandler : MonoBehaviour
 		{
 			m_IsScoreAllowed = false;
 			Debug.Log(m_CurrentScore);
-			// todo: set score to yandex
+
+			// todo: score
+			FindObjectOfType<YandexSDK>()?.SetLeaderboardScore(m_TableName, m_CurrentScore);
 		}
 	}
 

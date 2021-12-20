@@ -8,6 +8,7 @@ public class LeaderboardEntry : MonoBehaviour
 	[SerializeField] private Image m_MedalImage = null;
 	[SerializeField] private Text m_NameLabel = null;
 	[SerializeField] private Text m_ScoreLabel = null;
+	[SerializeField] private Text m_PlaceLabel = null;
 
 	[SerializeField] private Sprite[] m_MedalSprites = null;
 
@@ -16,6 +17,7 @@ public class LeaderboardEntry : MonoBehaviour
 		bool hasMedal = index < 3;
 
 		m_MedalImage.gameObject.SetActive(hasMedal);
+		m_PlaceLabel.gameObject.SetActive(!hasMedal);
 
 		if (hasMedal)
 		{
@@ -24,5 +26,6 @@ public class LeaderboardEntry : MonoBehaviour
 
 		m_NameLabel.text = entry.name;
 		m_ScoreLabel.text = $"{entry.score}";
+		m_PlaceLabel.text = $"{index + 1}";
 	}
 }
