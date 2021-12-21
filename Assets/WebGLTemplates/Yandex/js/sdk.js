@@ -32,6 +32,12 @@ const unity = {
   },
   handlePlayerAuth(json) {
     this.send("HandlePlayerAuth", json)
+  },
+  handlePlayerScoreFetch(json) {
+    this.send("HandlePlayerScoreFetch", json)
+  },
+  handleLeadeboardEntriesFetch(json) {
+    this.send("HandleLeaderboardEntriesFetch", json)
   }
 }
 
@@ -50,8 +56,10 @@ YaGames.init({
 function _initPlayer() {
   return window.ysdk.getPlayer().then(player => {
     const json = JSON.stringify({
-
-    }) // todo
+      name: player.getName(),
+      uniqueId: player.getUniqueID(),
+      avatar: player.getPhoto("medium")
+    })
     unity.handlePlayerAuth(json)
   })
 }
@@ -72,14 +80,17 @@ function showInterstitialAdv() {
   window.ysdk.adv.showFullscreenAdv({
     callbacks: {
       onClose: (wasShown) => {
-        
+        unity.handleInterstitialClosed()
         console.log(`OnInterstitialClosed: ${wasShown}`)
       },
       onOpen: () => {
+        unity.handleInterstitialOpen()
         console.log("OnInterstitialOpen")
       },
       onError: (error) => {
-        console.log("OnInterstitialError", error)
+        unity.handleInterstitialError()
+        console.log("OnInterstitialError")
+        console.log(error)
       }
     }
   })
@@ -102,41 +113,70 @@ function showRewardedAdv(id) {
       }, 
       onError: (error) => {
         unity.handleInterstitialError(id)
-        console.log("OnRewardedAdError", error)
+        console.log("OnRewardedAdError")
+        console.log(error)
       }
     }
   });
 }
 
 async function getLeaderboardEntries(tableName) {
-  //HandleLeaderboardEntriesFetch(json)
+  // PopulateLeaderboardEntries(tableName) -> HandleLeaderboardEntriesFetch(json)
+  const lb = await window.ysdk.getLeaderboards()
+  const result = await lb.getLeaderboardEntries(tableName, {
+    includeUser: true,
+    quantityTop: 20,
+    quantityAround: 1,
+  })
+
+  const entries = result.entries.map(entry => {
+    return {
+      score: entry.score,
+      name: entry.player.getName(),
+      uniqueId: entry.player.getUniqueID()
+    }
+  })
+  const json = JSON.stringify({
+    tableName,
+    entries
+  })
+  unity.handleLeadeboardEntriesFetch(json)
 }
 
 async function getPlayerScore(tableName) {
-  // HandlePlayerScoreFetch(json)
+  // PopulatePlayerScore(tableName) -> HandlePlayerScoreFetch(json)
   try {
     const lb = await window.ysdk.getLeaderboards()
     const result = await lb.getLeaderboardPlayerEntry(tableName)
     const o = {
-      score: result.score,
       name: result.player.publicName,
-      avatar: result.player.getAvatarSrc(),
-      uniqueID: result.uniqueID
+      score: result.score,
+      uniqueId: result.uniqueID
     }
-    return o; // todo
+    unity.handlePlayerScoreFetch(JSON.stringify(o))
   }
   catch(err) {
     if (err.code === 'LEADERBOARD_PLAYER_NOT_PRESENT') {
       // Срабатывает, если у игрока нет записи в соревновательной таблице
-      await setLeaderboardScore(tableName, 0)
-      const result = await getPlayerScore()
-      return result
+      await overridePlayerScore(tableName, 0)
+      await getPlayerScore()
     }
   }
 }
 
 async function setLeaderboardScore(tableName, score) {
-  
+  try {
+    const lb = await window.ysdk.getLeaderboards()
+    const { score: currentScore } = await lb.getLeaderboardPlayerEntry(tableName)
+    if (score > currentScore) {
+      lb.setLeaderboardScore(tableName, score)
+    }
+  }
+  catch(err) {
+    if (err.code === 'LEADERBOARD_PLAYER_NOT_PRESENT') {
+      console.log("setLeaderboardScore", err.code)
+    }
+  }
 }
 
 async function overridePlayerScore(tableName, score) {

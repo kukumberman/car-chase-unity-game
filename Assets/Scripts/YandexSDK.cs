@@ -258,11 +258,6 @@ public class YandexSDK : Singleton<YandexSDK>
     private void HandleLeaderboardEntriesFetch(string json)
 	{
         LeaderboardData data = JsonUtility.FromJson<LeaderboardData>(json);
-        HandleLeaderboardEntriesFetch(data);
-    }
-
-    private void HandleLeaderboardEntriesFetch(LeaderboardData data)
-	{
         OnLeaderboardEntriesFetched?.Invoke(new OnLeaderboardEntriesFetchedEventArgs(data));
     }
 
