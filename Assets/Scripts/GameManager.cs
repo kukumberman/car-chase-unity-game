@@ -69,8 +69,9 @@ public class GameManager : Singleton<GameManager>
 	{
 		m_SaveData.Money = Money.Value;
 
-#if UNITY_EDITOR
 		string json = JsonUtility.ToJson(m_SaveData, true);
+
+#if UNITY_EDITOR
 		string path = Path.Combine(Application.persistentDataPath, LOCAL_SAVE_KEY);
 		File.WriteAllText(path, json);
 #else
