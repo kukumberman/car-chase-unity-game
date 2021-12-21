@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System;
 using System.Runtime.InteropServices;
 using UnityEngine;
+using UnityEngine.Networking;
 
 public class YandexSDK : Singleton<YandexSDK>
 {
@@ -86,6 +87,7 @@ public class YandexSDK : Singleton<YandexSDK>
     #region Events
 
     public event Action OnPlayerAuthorized = null;
+    public event Action OnPlayerAvatarLoaded = null;
 
     public event Action<string> OnRewardedAdvWatched = null;
 	public event Action<string> OnRewardedAdvOpen = null;
@@ -105,9 +107,17 @@ public class YandexSDK : Singleton<YandexSDK>
 
     private PlayerData m_PlayerData = null;
 
-    public bool IsPlayerAuthorized => m_IsPlayerAuthorized;
+    private Texture2D m_PlayerAvatar = null;
 
+    private bool m_IsPlayerAvatarLoaded = false;
+
+    public bool IsPlayerAuthorized => m_IsPlayerAuthorized;
+    
     public PlayerData Player => m_PlayerData;
+
+    public Texture2D PlayerAvatar => m_PlayerAvatar;
+
+    public bool IsPlayerAvatarLoaded => m_IsPlayerAvatarLoaded;
 
     private Dictionary<string, int> m_DebugScoreTables = new Dictionary<string, int>();
 
@@ -119,7 +129,7 @@ public class YandexSDK : Singleton<YandexSDK>
         PlayerData player = new PlayerData();
         player.uniqueId = "146";
         player.name = "Cucumber";
-        player.avatar = "todo";
+        player.avatar = "https://fashionsista.co/downloadpng/png/20200907/cucumber-icon.jpg";
         string json = JsonUtility.ToJson(player);
         HandlePlayerAuth(json);
 #elif UNITY_WEBGL
@@ -270,9 +280,35 @@ public class YandexSDK : Singleton<YandexSDK>
 
     private void HandlePlayerAuth(string json)
 	{
-        // todo: player texture
         m_PlayerData = JsonUtility.FromJson<PlayerData>(json);
-        m_IsPlayerAuthorized = true;
+
+        string avatarUrl = m_PlayerData.avatar;
+
+		StartCoroutine(DownloadTexture(avatarUrl, (texture) =>
+        {
+            m_PlayerAvatar = texture;
+            m_IsPlayerAvatarLoaded = true;
+            OnPlayerAvatarLoaded?.Invoke();
+        }));
+
+		m_IsPlayerAuthorized = true;
         OnPlayerAuthorized?.Invoke();
 	}
+
+    private IEnumerator DownloadTexture(string url, Action<Texture2D> action)
+	{
+        UnityWebRequest www = UnityWebRequestTexture.GetTexture(url);
+        yield return www.SendWebRequest();
+
+        if (www.isNetworkError || www.isHttpError)
+		{
+            Debug.Log(www.error);
+            Debug.Log(www.responseCode);
+        }
+        else
+		{
+            Texture2D texture = DownloadHandlerTexture.GetContent(www);
+            action(texture);
+		}
+    }
 }

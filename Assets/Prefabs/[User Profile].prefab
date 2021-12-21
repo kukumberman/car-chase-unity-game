@@ -50,6 +50,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4450c10287702fa4198bb20d2a721940, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_AvatarImage: {fileID: 2494514400132421159}
   m_NameLabel: {fileID: 2494514398751092639}
 --- !u!1 &2494514398751092625
 GameObject:
