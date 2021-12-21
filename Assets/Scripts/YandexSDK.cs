@@ -121,16 +121,19 @@ public class YandexSDK : Singleton<YandexSDK>
 
     private Dictionary<string, int> m_DebugScoreTables = new Dictionary<string, int>();
 
+    private PlayerData m_DebugPlayer = new PlayerData()
+    {
+        uniqueId = "0",
+        name = "Дима Огурец",
+        avatar = "https://thumbs.dreamstime.com/b/супер-крутые-свежие-куски-огурца-на-плите-мультфильма-иллюстрации-142568936.jpg"
+    };
+
 	#region Public
 
     public void AuthorizePlayer()
 	{
 #if UNITY_EDITOR
-        PlayerData player = new PlayerData();
-        player.uniqueId = "146";
-        player.name = "Cucumber";
-        player.avatar = "https://fashionsista.co/downloadpng/png/20200907/cucumber-icon.jpg";
-        string json = JsonUtility.ToJson(player);
+        string json = JsonUtility.ToJson(m_DebugPlayer);
         HandlePlayerAuth(json);
 #elif UNITY_WEBGL
         AuthPlayerEx();
@@ -161,11 +164,15 @@ public class YandexSDK : Singleton<YandexSDK>
         LeaderboardData data = new LeaderboardData();
         data.tableName = tableName;
 
-		for (int i = 0; i < 10; i++)
-		{
-            LeaderboardEntry e = new LeaderboardEntry($"Dummy ${i}", 100 - i, $"{i}");
-            data.entries.Add(e);
-		}
+        int playerScore = 146;
+
+        m_DebugScoreTables[tableName] = playerScore;
+
+        data.entries.Add(new LeaderboardEntry(m_DebugPlayer.name, playerScore, m_DebugPlayer.uniqueId));
+        data.entries.Add(new LeaderboardEntry("Саша Ламба", 146, "1"));
+        data.entries.Add(new LeaderboardEntry("Лерусик", 130, "2"));
+        data.entries.Add(new LeaderboardEntry("Александр Хрюша", 128, "3"));
+        data.entries.Add(new LeaderboardEntry("Виталя Репер", 100, "4"));
 
         string json = JsonUtility.ToJson(data);
         HandleLeaderboardEntriesFetch(json);
@@ -184,9 +191,9 @@ public class YandexSDK : Singleton<YandexSDK>
         int score = m_DebugScoreTables[tableName];
 
         LeaderboardEntry player = new LeaderboardEntry();
-        player.name = "Cucumber";
+        player.name = m_DebugPlayer.name;
         player.score = score;
-        player.uniqueId = "id_146";
+        player.uniqueId = m_DebugPlayer.uniqueId;
 
         HandlePlayerScoreFetch(tableName, player);
 #elif UNITY_WEBGL
