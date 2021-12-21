@@ -195,7 +195,7 @@ public class YandexSDK : Singleton<YandexSDK>
         player.score = score;
         player.uniqueId = m_DebugPlayer.uniqueId;
 
-        HandlePlayerScoreFetch(tableName, player);
+        HandlePlayerScoreFetch(tableName, JsonUtility.ToJson(player));
 #elif UNITY_WEBGL
         GetPlayerScoreEx(tableName);
 #endif
@@ -278,8 +278,9 @@ public class YandexSDK : Singleton<YandexSDK>
         OnLeaderboardEntriesFetched?.Invoke(new OnLeaderboardEntriesFetchedEventArgs(data));
     }
 
-    private void HandlePlayerScoreFetch(string tableName, LeaderboardEntry player)
+    private void HandlePlayerScoreFetch(string tableName, string json)
 	{
+        LeaderboardEntry player = JsonUtility.FromJson<LeaderboardEntry>(json);
         OnPlayerScoreFetched?.Invoke(new OnPlayerScoreFetchedEventArgs(tableName, player));
     }
 

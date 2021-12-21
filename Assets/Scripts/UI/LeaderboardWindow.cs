@@ -26,6 +26,8 @@ public class LeaderboardWindow : MonoBehaviour
 
 	private void Start()
 	{
+		m_ElementsParent.DestoryChilds();
+
 		m_Content.SetActive(false);
 
 		m_PlayerElementParent.gameObject.SetActive(false);
@@ -86,8 +88,6 @@ public class LeaderboardWindow : MonoBehaviour
 
 	private void SpawnElements()
 	{
-		m_ElementsParent.DestoryChilds();
-
 		m_Elements = new LeaderboardEntry[m_LeaderboardData.entries.Count];
 
 		for (int i = 0; i < m_Elements.Length; i++)

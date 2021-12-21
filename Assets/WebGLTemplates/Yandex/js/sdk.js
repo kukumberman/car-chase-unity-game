@@ -122,25 +122,31 @@ function showRewardedAdv(id) {
 
 async function getLeaderboardEntries(tableName) {
   // PopulateLeaderboardEntries(tableName) -> HandleLeaderboardEntriesFetch(json)
-  const lb = await window.ysdk.getLeaderboards()
-  const result = await lb.getLeaderboardEntries(tableName, {
-    includeUser: true,
-    quantityTop: 20,
-    quantityAround: 1,
-  })
-
-  const entries = result.entries.map(entry => {
-    return {
-      score: entry.score,
-      name: entry.player.getName(),
-      uniqueId: entry.player.getUniqueID()
-    }
-  })
-  const json = JSON.stringify({
-    tableName,
-    entries
-  })
-  unity.handleLeadeboardEntriesFetch(json)
+  try {
+    const lb = await window.ysdk.getLeaderboards()
+    const result = await lb.getLeaderboardEntries(tableName, {
+      includeUser: true,
+      quantityTop: 20,
+      quantityAround: 1,
+    })
+  
+    const entries = result.entries.map(entry => {
+      return {
+        score: entry.score,
+        name: entry.player.getName(),
+        uniqueId: entry.player.getUniqueID()
+      }
+    })
+    const json = JSON.stringify({
+      tableName,
+      entries
+    })
+    unity.handleLeadeboardEntriesFetch(json)
+  }
+  catch(error) {
+    console.log("getLeaderboardEntries")
+    console.log(error)
+  }
 }
 
 async function getPlayerScore(tableName) {
