@@ -1,3 +1,8 @@
+
+const someData = {
+  isAuthorized: false
+}
+
 const unity = {
   sdkBridgeName: "[Yandex SDK]",
   instance: unityInstance,
@@ -125,16 +130,17 @@ async function getLeaderboardEntries(tableName) {
   try {
     const lb = await window.ysdk.getLeaderboards()
     const result = await lb.getLeaderboardEntries(tableName, {
-      includeUser: true,
+      includeUser: someData.isAuthorized, // include user only if authorized
       quantityTop: 20,
       quantityAround: 1,
     })
   
     const entries = result.entries.map(entry => {
+      //
       return {
         score: entry.score,
-        name: entry.player.getName(),
-        uniqueId: entry.player.getUniqueID()
+        name: entry.player.publicName,
+        uniqueId: entry.player.uniqueID
       }
     })
     const json = JSON.stringify({
@@ -150,6 +156,11 @@ async function getLeaderboardEntries(tableName) {
 }
 
 async function getPlayerScore(tableName) {
+
+  if (!someData.isAuthorized) {
+    return
+  }
+  
   // PopulatePlayerScore(tableName) -> HandlePlayerScoreFetch(json)
   try {
     const lb = await window.ysdk.getLeaderboards()
