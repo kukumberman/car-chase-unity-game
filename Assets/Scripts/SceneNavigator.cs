@@ -5,9 +5,14 @@ using UnityEngine.SceneManagement;
 
 public class SceneNavigator : MonoBehaviour
 {
-    public void LoadScene(int index)
+    public static void Load(int index)
     {
         SceneManager.LoadScene(index);
+    }
+
+    public void LoadScene(int index)
+    {
+        Load(index);
     }
 
     public void LoadScene(string name)
