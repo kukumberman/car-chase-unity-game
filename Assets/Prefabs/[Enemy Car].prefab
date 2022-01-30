@@ -323,8 +323,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 159742c15742f8448b061dbae769d07a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_TurnSpeed: 5
-  m_Speed: 10
+  m_TurnSpeed: 6
+  m_Speed: 9
   m_RandomizeDriving: 1
   m_StartHealth: 2
 --- !u!114 &1312907806794501888
