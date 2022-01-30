@@ -62,7 +62,10 @@ public class YandexSDK : Singleton<YandexSDK>
     #region External
 
     [DllImport("__Internal")]
-    private static extern void AuthPlayerEx();
+    private static extern void AuthPlayerPopupEx();
+
+    [DllImport("__Internal")]
+    private static extern void AuthPlayerSilentEx();
 
     [DllImport("__Internal")]
     private static extern void ShowInterstitialAdvEx();
@@ -128,7 +131,19 @@ public class YandexSDK : Singleton<YandexSDK>
         avatar = "https://thumbs.dreamstime.com/b/супер-крутые-свежие-куски-огурца-на-плите-мультфильма-иллюстрации-142568936.jpg"
     };
 
-	#region Public
+    #region Public
+
+    private void Start()
+    {
+        AuthorizePlayerSilently();
+    }
+
+    private void AuthorizePlayerSilently()
+    {
+#if !UNITY_EDITOR && UNITY_WEBGL
+        AuthPlayerSilentEx();
+#endif
+    }
 
     public void AuthorizePlayer()
 	{
@@ -136,7 +151,7 @@ public class YandexSDK : Singleton<YandexSDK>
         string json = JsonUtility.ToJson(m_DebugPlayer);
         HandlePlayerAuth(json);
 #elif UNITY_WEBGL
-        AuthPlayerEx();
+        AuthPlayerPopupEx();
 #endif
     }
 

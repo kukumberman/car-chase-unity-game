@@ -69,6 +69,16 @@ function _initPlayer() {
   })
 }
 
+async function authPlayerSilently() {
+  try {
+    await _initPlayer()
+  }
+  catch(error) {
+    console.log("silent auth")
+    console.log(error)
+  }
+}
+
 function authPlayer() {
   // HandlePlayerAuth(json)
   _initPlayer().catch(() => {
@@ -160,7 +170,7 @@ async function getPlayerScore(tableName) {
   if (!someData.isAuthorized) {
     return
   }
-  
+
   // PopulatePlayerScore(tableName) -> HandlePlayerScoreFetch(json)
   try {
     const lb = await window.ysdk.getLeaderboards()

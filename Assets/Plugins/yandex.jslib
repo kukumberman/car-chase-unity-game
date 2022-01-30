@@ -2,6 +2,9 @@ mergeInto(LibraryManager.library, {
   AuthPlayerEx: function () {
     authPlayer()
   },
+  AuthPlayerSilentEx(): function() {
+  	authPlayerSilently()
+  },
   ShowInterstitialAdvEx: function () {
     showInterstitialAdv()
   },
