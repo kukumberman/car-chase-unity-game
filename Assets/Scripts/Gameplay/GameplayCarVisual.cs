@@ -4,9 +4,6 @@ using UnityEngine;
 
 public class GameplayCarVisual : MonoBehaviour
 {
-    [SerializeField] private Transform m_TrailLeft = null;
-    [SerializeField] private Transform m_TrailRight = null;
-
     [SerializeField] private GameObject m_CurrentCar = null;
 
 	private void Start()
@@ -42,11 +39,5 @@ public class GameplayCarVisual : MonoBehaviour
 		}
 
 		m_CurrentCar = Instantiate(car.Prefab, transform);
-
-		if (m_TrailLeft && m_TrailRight)
-		{
-			m_TrailLeft.localPosition = new Vector2(-car.TrailPosition.x, car.TrailPosition.y);
-			m_TrailRight.localPosition = car.TrailPosition;
-		}
 	}
 }

@@ -10,5 +10,4 @@ public class CarItem : ScriptableObject
     public int Health;
     public Sprite Sprite;
     public GameObject Prefab;
-    public Vector2 TrailPosition;
 }
