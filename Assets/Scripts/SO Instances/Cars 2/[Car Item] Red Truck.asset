@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bca92a9ba7428e544b3dd93a56bb5d01, type: 3}
+  m_Name: '[Car Item] Red Truck'
+  m_EditorClassIdentifier: 
+  Id: CAR_RED_TRUCK
+  Price: 0
+  Health: 3
+  Sprite: {fileID: 21300000, guid: 5b325452068be8f4cafe30d2665c91e5, type: 3}
+  Prefab: {fileID: 1786978650155768260, guid: 3ac75b48b85c55c48845e94d1d62b546, type: 3}
