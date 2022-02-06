@@ -44,5 +44,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_MoneyStartAmount: 50
-  SelectedCar: {fileID: 11400000, guid: 3fb52095610f3384ca9dcc75eb9cc5f4, type: 2}
-  CarDatabase: {fileID: 11400000, guid: 4565aee74d5a1544aa65e32202a51edb, type: 2}
+  SelectedCar: {fileID: 11400000, guid: 25a0112d4963c7943b9a37f1a3069d44, type: 2}
+  CarDatabase: {fileID: 11400000, guid: 5efa93b387b906248b9b2f94a7000331, type: 2}
