@@ -323,7 +323,7 @@ public class YandexSDK : Singleton<YandexSDK>
         UnityWebRequest www = UnityWebRequestTexture.GetTexture(url);
         yield return www.SendWebRequest();
 
-        if (www.isNetworkError || www.isHttpError)
+        if (www.result != UnityWebRequest.Result.Success)
 		{
             Debug.Log(www.error);
             Debug.Log(www.responseCode);
