@@ -1,4 +1,8 @@
-﻿using System.Collections;
+/*
+Link: https://gist.github.com/kukumberman/94d82270f5c4ed1fc18ff1236a8fbb8c
+Inspired by: https://nevzatarman.com/2014/12/19/unity-editor-scripting-quick-setactive/
+*/
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
