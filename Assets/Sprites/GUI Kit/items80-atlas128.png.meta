@@ -243,7 +243,7 @@ TextureImporter:
       213: 9078485188175302793
     second: items80-trophy
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -263,6 +263,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -294,10 +296,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -325,6 +331,18 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
     buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -2028,6 +2046,87 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      items80-atlas128_27: -7714465387613392852
+      items80-almaz: -4573976166972390589
+      items80-atlas128_74: 1678923128751612223
+      items80-atlas128_37: 562851468278778392
+      items80-atlas128_77: 8142615543849938915
+      items80-atlas128_33: -8020741814712218524
+      items80-atlas128_11: 4183084357881473130
+      items80-battle: -6958253165671121695
+      items80-atlas128_25: 74099859119885796
+      items80-atlas128_47: 1151293512489988952
+      items80-atlas128_8: -8618940467388234257
+      items80-atlas128_65: 116437754298358449
+      items80-atlas128_21: -1207128611466921912
+      items80-atlas128_32: -4354709735723024628
+      items80-atlas128_57: -9083858348221319902
+      items80-atlas128_55: -2205592131843567253
+      items80-atlas128_62: 3085660639243178017
+      items80-atlas128_66: 3769196921187821453
+      items80-atlas128_3: -3316763583383600816
+      items80-atlas128_50: -685625801025511123
+      items80-atlas128_22: 1285031554191819967
+      items80-atlas128_52: -565047920210349853
+      items80-atlas128_54: 7136774013269677460
+      items80-atlas128_60: -3402650664443708185
+      items80-atlas128_0: -8538503535518455059
+      items80-atlas128_6: -8986904130672366243
+      items80-atlas128_4: 7470599273610294914
+      items80-atlas128_10: -1464432793130706685
+      items80-atlas128_41: -8531950466437636091
+      items80-atlas128_48: -557130668077309194
+      items80-atlas128_53: -6727847046341681039
+      items80-atlas128_76: 5377052381311059513
+      items80-atlas128_63: -5712747711638532998
+      items80-atlas128_34: -3554488050495589750
+      items80-atlas128_56: 3866858388161165457
+      items80-atlas128_59: 7737788349596376426
+      items80-atlas128_49: -136611902297700783
+      items80-atlas128_28: -9145673978340952462
+      items80-atlas128_9: -2360107977122439762
+      items80-atlas128_72: -8548175942865270723
+      items80-atlas128_61: -3079948764162849573
+      items80-atlas128_67: 6787595346831308061
+      items80-sword: 4968255281162267471
+      items80-atlas128_19: 4791857734015562340
+      items80-atlas128_42: -8649853505174166257
+      items80-atlas128_69: -3781899040343257114
+      items80-atlas128_5: 2734354456759449037
+      items80-atlas128_36: 1932339516937408857
+      items80-atlas128_26: -8646179613289401294
+      items80-atlas128_7: -628341829647701679
+      items80-atlas128_18: 6821250880748070518
+      items80-atlas128_15: 799701957208745799
+      items80-atlas128_70: -4161518943900359156
+      items80-atlas128_73: -4908374910745927137
+      items80-atlas128_20: -4700494733539916426
+      items80-atlas128_12: 7034736110149064138
+      items80-atlas128_71: -7916155801906825346
+      items80-atlas128_58: 4218982361715439567
+      items80-atlas128_1: 6524481492764291265
+      items80-atlas128_39: 3166218239647010647
+      items80-atlas128_64: 6809555980076921590
+      items80-atlas128_40: -1905781342321239698
+      items80-atlas128_44: -8408070622529603446
+      items80-atlas128_46: 9043647937426367165
+      items80-atlas128_16: -4397426239396781523
+      items80-atlas128_30: 7564690835198987740
+      items80-atlas128_17: -6661497084427340343
+      items80-trophy: 9078485188175302793
+      items80-atlas128_31: -7490563313674372507
+      items80-atlas128_29: 529655384190240430
+      items80-atlas128_13: -6189802368482860785
+      items80-atlas128_45: 4304080449262090514
+      items80-atlas128_14: 8927427853199913482
+      items80-atlas128_78: -5075906210453463429
+      items80-atlas128_68: -8735627209827228589
+      items80-atlas128_43: -4010412352712527631
+      items80-atlas128_51: -8325360252756563490
+      items80-atlas128_23: 5112880237923615692
+      items80-gold: -2899383813927175717
+      items80-atlas128_24: -2760766976384458206
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0
