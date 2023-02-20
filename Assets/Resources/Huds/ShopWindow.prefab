@@ -171,7 +171,7 @@ GameObject:
   - component: {fileID: 5677111162457447992}
   - component: {fileID: 5677111162457447995}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: '[Text (TMP)] Status'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -423,6 +423,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _btnClose: {fileID: 5677111163932322603}
+  _txtCoins: {fileID: 5677111164151048552}
+  _txtCounter: {fileID: 5677111163558159919}
+  _btnNext: {fileID: 5677111163750698064}
+  _btnPrev: {fileID: 5677111164328171965}
+  _imgCar: {fileID: 5677111162629580374}
+  _imgStatus: {fileID: 5677111162837570646}
+  _btnPurchase: {fileID: 5677111164026912676}
+  _containerPrice: {fileID: 5677111163147508135}
+  _containerDefault: {fileID: 5677111163810972131}
+  _txtStatus: {fileID: 5677111162457447995}
+  _txtPrice: {fileID: 5677111163346317642}
+  _spriteStatusSelected: {fileID: 21300000, guid: 8736003c42b14d349bd800ce35acde95,
+    type: 3}
+  _spriteStatusLocked: {fileID: 21300000, guid: acc38eb785b9e4b4c95f74c90bb4195f,
+    type: 3}
 --- !u!1 &5677111162837570640
 GameObject:
   m_ObjectHideFlags: 0
@@ -1586,7 +1601,7 @@ GameObject:
   - component: {fileID: 5677111164026912677}
   - component: {fileID: 5677111164026912676}
   m_Layer: 5
-  m_Name: '[Button] Buy or Select'
+  m_Name: '[Button] Purchase or Select'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -3,6 +3,7 @@ using Game.States;
 using Injection;
 using CarChase.Config;
 using CarChase.Enums;
+using CarChase.Manager;
 using UnityEngine;
 using Newtonsoft.Json;
 
@@ -21,6 +22,8 @@ namespace CarChase.States
 
             _context.Install(config);
             _context.Install(gameModel);
+            _context.Install(new CarManager());
+            _context.ApplyInstall();
 
             var nextState = GetNextState();
             _gameStateManager.SwitchToState(nextState);

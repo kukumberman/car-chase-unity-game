@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Game.Config;
 
 namespace CarChase.Config
@@ -9,7 +10,7 @@ namespace CarChase.Config
         public bool AudioEnabledByDefault;
         public int StartCoins;
         public int PickupCoinsAmount;
-        public ConfigCar[] Cars;
+        public List<ConfigCar> Cars;
         public ConfigLeaderboardEntry[] LeaderboardPlaceholders;
     }
 
