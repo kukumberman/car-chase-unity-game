@@ -1,0 +1,18 @@
+{
+  "ProjectUrl": "https://dimapepino.itch.io/ultimate-car-chase",
+  "ProjectUrlDisplay": "https://dimapepino.itch.io/ultimate-car-chase",
+  "AudioEnabledByDefault": false,
+  "StartCoins": 100,
+  "PickupCoinsAmount": 10,
+  "Cars": [
+    { "Id": "car_1", "Price": 0 },
+    { "Id": "car_2", "Price": 50 },
+    { "Id": "car_3", "Price": 100 },
+    { "Id": "car_4", "Price": 150 },
+    { "Id": "car_5", "Price": 200 },
+    { "Id": "car_6", "Price": 250 },
+    { "Id": "car_7", "Price": 300 },
+    { "Id": "car_8", "Price": 350 },
+    { "Id": "car_9", "Price": 400 }
+  ]
+}
