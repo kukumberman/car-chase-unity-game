@@ -10,6 +10,7 @@ namespace CarChase.Config
         public int StartCoins;
         public int PickupCoinsAmount;
         public ConfigCar[] Cars;
+        public ConfigLeaderboardEntry[] LeaderboardPlaceholders;
     }
 
     public sealed class ConfigCar
@@ -21,5 +22,11 @@ namespace CarChase.Config
         {
             return Price == 0;
         }
+    }
+
+    public sealed class ConfigLeaderboardEntry
+    {
+        public string Name;
+        public int Score;
     }
 }
