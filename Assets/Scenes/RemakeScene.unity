@@ -218,6 +218,7 @@ GameObject:
   - component: {fileID: 324881832}
   - component: {fileID: 324881831}
   - component: {fileID: 324881830}
+  - component: {fileID: 324881833}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -291,6 +292,21 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &324881833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 324881829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f0bf445715729746ba85d5827c670b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _useSmoothing: 1
+  _lerpFactor: 0.8
+  _upOffset: 2
 --- !u!1 &543445832
 GameObject:
   m_ObjectHideFlags: 0
@@ -479,6 +495,37 @@ Transform:
   - {fileID: 613847643}
   m_Father: {fileID: 0}
   m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1089384465
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1089384466}
+  m_Layer: 0
+  m_Name: Start Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1089384466
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089384465}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1144581352
 GameObject:
@@ -943,8 +990,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Config: {fileID: 4900000, guid: a76444e7934552449a172b6b029b1f47, type: 3}
-  OverrideInitialState: 0
-  InitialState: 0
+  OverrideInitialState: 1
+  InitialState: 1
 --- !u!114 &1754869139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -962,6 +1009,12 @@ MonoBehaviour:
   - {fileID: 1734900532}
   - {fileID: 136632244}
   - {fileID: 613847644}
+  StartPoint: {fileID: 1089384466}
+  PlayerCarPrefab: {fileID: 1342093277006853554, guid: b0f9319feb184a345869c8eee4117c27,
+    type: 3}
+  EnemyCarPrefab: {fileID: 6198054013139472206, guid: b600ca57e6796f749a2c1af54111bad6,
+    type: 3}
+  CameraController: {fileID: 324881833}
 --- !u!1 &1779378842
 GameObject:
   m_ObjectHideFlags: 0
@@ -1142,7 +1195,7 @@ Transform:
   m_GameObject: {fileID: 1870053016}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

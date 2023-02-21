@@ -67,14 +67,12 @@ namespace CarChase.UI
         private void View_OnContinueButtonClicked()
         {
             HideSelf();
-            //test - todo continue play
         }
 
         private void View_OnMenuButtonClicked()
         {
             HideSelf();
             _gameStateManager.SwitchToState(new GameMenuState());
-            //test - todo dispose gameplay
         }
 
         private void HideSelf()

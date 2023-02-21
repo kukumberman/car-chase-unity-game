@@ -1,3 +1,4 @@
+using CarChase.Gameplay;
 using UnityEngine;
 
 namespace CarChase.Level
@@ -9,6 +10,20 @@ namespace CarChase.Level
 
         [SerializeField]
         private SpriteRenderer[] _cars;
+
+        [Header("Gameplay")]
+
+        [SerializeField]
+        public Transform StartPoint;
+
+        [SerializeField]
+        public CarView PlayerCarPrefab;
+
+        [SerializeField]
+        public CarView EnemyCarPrefab;
+
+        [SerializeField]
+        public CameraController CameraController;
 
         public void UpdateCars(Sprite[] sprites)
         {

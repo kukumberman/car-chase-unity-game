@@ -66,7 +66,7 @@ MonoBehaviour:
   m_ChildControlHeight: 0
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
-  m_ReverseArrangement: 0
+  m_ReverseArrangement: 1
 --- !u!114 &3138838703047013798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214,6 +214,9 @@ MonoBehaviour:
   _txtScore: {fileID: 3138838704017697645}
   _txtCoins: {fileID: 3138838703284970271}
   _btnPause: {fileID: 3138838704370437289}
+  _heartPrefab: {fileID: 5595663952595021035, guid: f1b8ae2aa10894a4f91fabefb23c45a3,
+    type: 3}
+  _heartContainer: {fileID: 3138838703047013792}
 --- !u!1 &3138838703284970265
 GameObject:
   m_ObjectHideFlags: 0

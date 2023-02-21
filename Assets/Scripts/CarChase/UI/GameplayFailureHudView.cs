@@ -3,6 +3,7 @@ using Core;
 using Game.Core.UI;
 using Game.States;
 using Game.UI.Hud;
+using Game.Managers;
 using Injection;
 using CarChase.States;
 using UnityEngine;
@@ -54,6 +55,7 @@ namespace CarChase.UI
     public sealed class GameplayFailureHudMediator : Mediator<GameplayFailureHudView>
     {
         [Inject] private GameStateManager _gameStateManager;
+        [Inject] private HudManager _hudManager;
 
         protected override void Show()
         {
@@ -69,13 +71,21 @@ namespace CarChase.UI
 
         private void View_OnRestartButtonClicked()
         {
+            HideSelf();
+
             _gameStateManager.SwitchToState(new GameplayState());
         }
 
         private void View_OnMenuButtonClicked()
         {
-            _gameStateManager.SwitchToState(new GameMenuState());
+            HideSelf();
 
+            _gameStateManager.SwitchToState(new GameMenuState());
+        }
+
+        private void HideSelf()
+        {
+            _hudManager.HideAdditional<GameplayFailureHudMediator>();
         }
     }
 }
