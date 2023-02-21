@@ -2,12 +2,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CameraController : MonoBehaviour
+namespace Legacy
 {
-    [SerializeField] private Transform m_Target = null;
-
-    private void LateUpdate()
+    public class CameraController : MonoBehaviour
     {
-        transform.position = m_Target.position;
+        [SerializeField] private Transform m_Target = null;
+
+        private void LateUpdate()
+        {
+            transform.position = m_Target.position;
+        }
     }
 }
