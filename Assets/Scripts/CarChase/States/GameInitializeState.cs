@@ -23,6 +23,7 @@ namespace CarChase.States
             _context.Install(config);
             _context.Install(gameModel);
             _context.Install(new CarManager());
+            _context.Install(new PauseManager());
             _context.ApplyInstall();
 
             var nextState = GetNextState();
