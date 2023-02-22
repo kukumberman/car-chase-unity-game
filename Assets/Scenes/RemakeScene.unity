@@ -1704,6 +1704,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 68a92873c69d4d847835f9bc602b091f, type: 3}
   - {fileID: 8300000, guid: 996f02a94d7a41744924c5b77115565f, type: 3}
   - {fileID: 8300000, guid: 0acf36633ba39ec4e92a18e33c3c131c, type: 3}
+  - {fileID: 8300000, guid: 5adda4d924eea1540b724ad16e98a1b1, type: 3}
   _audioBackgroundInMenu: {fileID: 8300000, guid: 2423d5eb52990494a97f4a1cddfd15a6,
     type: 3}
   _audioBackgroundInGameplay: {fileID: 8300000, guid: 5ffa40a506ed9064496485ee0952fdf2,
@@ -1909,6 +1910,75 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cellSize: {x: 5.12, y: 5.12}
   _followTarget: {fileID: 1461419421}
+--- !u!1001 &1910979887
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6693414849537244338, guid: 76aef2474370643489599e5b82008e5a,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6693414849537244338, guid: 76aef2474370643489599e5b82008e5a,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6693414849537244338, guid: 76aef2474370643489599e5b82008e5a,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6693414849537244338, guid: 76aef2474370643489599e5b82008e5a,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6693414849537244338, guid: 76aef2474370643489599e5b82008e5a,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6693414849537244338, guid: 76aef2474370643489599e5b82008e5a,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6693414849537244338, guid: 76aef2474370643489599e5b82008e5a,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6693414849537244338, guid: 76aef2474370643489599e5b82008e5a,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6693414849537244338, guid: 76aef2474370643489599e5b82008e5a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6693414849537244338, guid: 76aef2474370643489599e5b82008e5a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6693414849537244338, guid: 76aef2474370643489599e5b82008e5a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6693414849537244339, guid: 76aef2474370643489599e5b82008e5a,
+        type: 3}
+      propertyPath: m_Name
+      value: '[Pickup Item View] Easter Egg'
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 76aef2474370643489599e5b82008e5a, type: 3}
 --- !u!1 &2034155339
 GameObject:
   m_ObjectHideFlags: 0

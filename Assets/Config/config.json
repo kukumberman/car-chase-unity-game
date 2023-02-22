@@ -4,6 +4,7 @@
   "AudioEnabledByDefault": false,
   "StartCoins": 100,
   "PickupCoinsAmount": 10,
+  "PickupEasterEggBonus": 1800,
   "Cars": [
     { "Id": "car 1", "Price": 0 },
     { "Id": "car 2", "Price": 50 },

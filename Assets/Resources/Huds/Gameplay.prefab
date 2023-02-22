@@ -283,7 +283,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 123
+  m_text: 1234
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 477cc3067b4a98b46959a50999b6a5e5, type: 2}
   m_sharedMaterial: {fileID: -7180851170612495596, guid: 477cc3067b4a98b46959a50999b6a5e5,
@@ -391,7 +391,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -50, y: -50}
-  m_SizeDelta: {x: 300, y: 150}
+  m_SizeDelta: {x: 325, y: 150}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &3138838703512496102
 CanvasRenderer:

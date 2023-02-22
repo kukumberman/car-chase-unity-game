@@ -10,6 +10,7 @@ namespace CarChase.Config
         public bool AudioEnabledByDefault;
         public int StartCoins;
         public int PickupCoinsAmount;
+        public int PickupEasterEggBonus;
         public List<ConfigCar> Cars;
         public ConfigLeaderboardEntry[] LeaderboardPlaceholders;
     }

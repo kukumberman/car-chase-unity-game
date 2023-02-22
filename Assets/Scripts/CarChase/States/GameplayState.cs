@@ -190,6 +190,11 @@ namespace CarChase.States
                     _audioManager.PlayOneShot(AudioSoundType.PickupCoin);
                     _playerCar.Coins += _config.PickupCoinsAmount;
                     break;
+                case PickupItemType.EasterEgg:
+                    GameObject.Destroy(item.gameObject);
+                    _audioManager.PlayOneShot(AudioSoundType.PickupEasterEgg);
+                    _playerCar.Coins += _config.PickupEasterEggBonus;
+                    break;
                 default:
                     break;
             }

@@ -11,5 +11,6 @@ namespace CarChase.Enums
         CarExplode,
         CarPoliceExplode,
         PickupCoin,
+        PickupEasterEgg,
     }
 }
