@@ -7,6 +7,7 @@ using Injection;
 using CarChase.Config;
 using UnityEngine;
 using UnityEngine.UI;
+using Text = TMPro.TextMeshProUGUI;
 
 namespace CarChase.UI
 {
@@ -21,6 +22,7 @@ namespace CarChase.UI
         public event Action OnCloseButtonClicked;
 
         [SerializeField] private Button _btnClose;
+        [SerializeField] private Text _txtUrlPlaceholder;
 
         protected override void OnEnable()
         {
@@ -34,7 +36,8 @@ namespace CarChase.UI
 
         protected override void OnModelChanged(AboutWindowHudModel model)
         {
-
+            _txtUrlPlaceholder.text = string.Format(_txtUrlPlaceholder.text, model.ProjectUrl, model.ProjectUrlDisplay);
+            _txtUrlPlaceholder.ExpandHeight();
         }
 
         private void ButtonCloseClickHandler()

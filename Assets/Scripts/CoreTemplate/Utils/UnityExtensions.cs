@@ -31,4 +31,14 @@ public static class UnityExtensions
     {
         return color.r == other.r && color.g == other.g && color.b == other.b && color.a == other.a;
     }
+
+    public static void ExpandHeight(this TMPro.TMP_Text text)
+    {
+        var preferredSize = text.GetPreferredValues();
+
+        var textTrasform = text.rectTransform;
+        var sizeDelta = textTrasform.sizeDelta;
+        sizeDelta.y = preferredSize.y;
+        textTrasform.sizeDelta = sizeDelta;
+    }
 }
