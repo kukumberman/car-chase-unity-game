@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using CarChase.Enums;
 using UnityEngine;
@@ -7,6 +8,8 @@ namespace CarChase.Manager
 {
     public sealed class AudioManager : MonoBehaviour
     {
+        private const float kCrossFadeDurationInSeconds = 1;
+
         private const float kAudioMixerMutedValue = -80;
         private const float kAudioMixerDefaultValue = 0;
 
@@ -14,9 +17,13 @@ namespace CarChase.Manager
 
         [SerializeField] private AudioMixer _audioMixer;
         [SerializeField] private AudioSource _audioSource;
+        [SerializeField] private AudioSource _audioFirst;
+        [SerializeField] private AudioSource _audioSecond;
 
         [SerializeField] private List<AudioClip> _audioClips;
 
+        [SerializeField] private AudioClip _audioBackgroundInMenu;
+        [SerializeField] private AudioClip _audioBackgroundInGameplay;
 
         public void PlayOneShot(AudioClip clip)
         {
@@ -58,6 +65,54 @@ namespace CarChase.Manager
         {
             var value = active ? kAudioMixerDefaultValue : kAudioMixerMutedValue;
             _audioMixer.SetFloat(kAudioMasterVolumeName, value);
+        }
+
+        public void EnterMenu()
+        {
+            _audioFirst.clip = _audioBackgroundInMenu;
+            _audioSecond.clip = _audioBackgroundInGameplay;
+
+            StartCoroutine(FadeIn(_audioFirst, kCrossFadeDurationInSeconds));
+            StartCoroutine(FadeOut(_audioSecond, kCrossFadeDurationInSeconds));
+        }
+
+        public void EnterGameplay()
+        {
+            _audioFirst.clip = _audioBackgroundInMenu;
+            _audioSecond.clip = _audioBackgroundInGameplay;
+
+            StartCoroutine(FadeOut(_audioFirst, kCrossFadeDurationInSeconds));
+            StartCoroutine(FadeIn(_audioSecond, kCrossFadeDurationInSeconds));
+        }
+
+        private static IEnumerator FadeOut(AudioSource audioSource, float duration)
+        {
+            float startVolume = audioSource.volume;
+
+            while (audioSource.volume > 0)
+            {
+                audioSource.volume -=  1f / duration * Time.deltaTime;
+
+                yield return null;
+            }
+
+            audioSource.Stop();
+            audioSource.volume = startVolume;
+        }
+
+        private static IEnumerator FadeIn(AudioSource audioSource, float duration)
+        {
+            audioSource.volume = 0;
+            audioSource.Play();
+
+            while (audioSource.volume < 1.0f)
+            {
+                audioSource.volume +=  1f / duration * Time.deltaTime;
+
+                yield return null;
+            }
+
+            audioSource.volume = 1f;
         }
     }
 }

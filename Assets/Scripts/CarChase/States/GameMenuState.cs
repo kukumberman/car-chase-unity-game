@@ -18,9 +18,12 @@ namespace CarChase.States
         [Inject] private HudManager _hudManager;
         [Inject] private CarManager _carManager;
         [Inject] private CarChaseGameConfig _config;
+        [Inject] private AudioManager _audioManager;
 
         public override void Initialize()
         {
+            _audioManager.EnterMenu();
+
             _levelView.CarsContainer.SetActive(true);
 
             _hudManager.ShowAdditional<MenuHudMediator>();

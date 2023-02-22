@@ -21,7 +21,8 @@ namespace CarChase.States
         [Inject] private PauseManager _pauseManager;
         [Inject] private Timer _timer;
         [Inject] private Context _context;
-        
+        [Inject] private AudioManager _audioManager;
+
         private EnemyCarSpawner _enemySpawner;
         private PlayerCarController _playerCar;
         private CameraController _cameraController;
@@ -30,6 +31,8 @@ namespace CarChase.States
 
         public override void Initialize()
         {
+            _audioManager.EnterGameplay();
+
             _levelView.CarsContainer.SetActive(false);
 
             _timer.FIXED_TICK += Timer_FIXED_TICK;
