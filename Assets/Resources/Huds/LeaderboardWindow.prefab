@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &7082423098176057895
 RectTransform:
   m_ObjectHideFlags: 0
@@ -59,7 +59,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 1ea75afd20b3d76418060a2fd96d0e4f, type: 2}
   m_Color: {r: 0, g: 0, b: 0, a: 0.5019608}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -304,9 +304,11 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Leaderboard
 
-    temporally
+    not available in
 
-    disabled'
+    current version
+
+    <sprite=10>'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 477cc3067b4a98b46959a50999b6a5e5, type: 2}
   m_sharedMaterial: {fileID: -7180851170612495596, guid: 477cc3067b4a98b46959a50999b6a5e5,
@@ -334,8 +336,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 90
-  m_fontSizeBase: 90
+  m_fontSize: 100
+  m_fontSizeBase: 100
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
