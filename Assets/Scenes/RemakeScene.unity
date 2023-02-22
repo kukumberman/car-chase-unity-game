@@ -1671,6 +1671,8 @@ MonoBehaviour:
     type: 3}
   EnemyCarPrefab: {fileID: 6198054013139472206, guid: b600ca57e6796f749a2c1af54111bad6,
     type: 3}
+  ExplosionPrefab: {fileID: 5720491909354001985, guid: 4399f70801445df4aa77854b1a82e2b5,
+    type: 3}
   CameraController: {fileID: 1461419422}
   CameraShake: {fileID: 1331573436}
   AudioPoliceSiren: {fileID: 1603269898}

@@ -5,6 +5,8 @@ namespace CarChase.Level
 {
     public sealed class LevelView : MonoBehaviour
     {
+        [Header("Menu")]
+
         [SerializeField]
         public GameObject CarsContainer;
 
@@ -16,6 +18,8 @@ namespace CarChase.Level
         [SerializeField]
         public Transform StartPoint;
 
+        [Header("Prefabs")]
+        
         [SerializeField]
         public CarView PlayerCarPrefab;
 
@@ -23,10 +27,16 @@ namespace CarChase.Level
         public CarView EnemyCarPrefab;
 
         [SerializeField]
+        public GameObject ExplosionPrefab;
+
+        [Header("Camera")]
+        [SerializeField]
         public CameraController CameraController;
 
         [SerializeField]
         public CameraShake CameraShake;
+
+        [Header("Audio")]
 
         [SerializeField]
         public AudioSource AudioPoliceSiren;

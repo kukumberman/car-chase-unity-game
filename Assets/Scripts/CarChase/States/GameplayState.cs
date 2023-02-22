@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Game.Core;
 using Game.States;
 using Game.Managers;
+using Game.Utilities;
 using Injection;
 using CarChase.Level;
 using CarChase.UI;
@@ -24,6 +25,7 @@ namespace CarChase.States
         [Inject] private Context _context;
         [Inject] private AudioManager _audioManager;
 
+        private TimerDelayer _timerDelayer;
         private EnemyCarSpawner _enemySpawner;
         private PlayerCarController _playerCar;
         private CameraController _cameraController;
@@ -32,12 +34,15 @@ namespace CarChase.States
 
         public override void Initialize()
         {
+            _timerDelayer = new TimerDelayer();
+
             _levelView.AudioPoliceSiren.Play();
 
             _audioManager.EnterGameplay();
 
             _levelView.CarsContainer.SetActive(false);
 
+            _timer.TICK += Timer_TICK;
             _timer.FIXED_TICK += Timer_FIXED_TICK;
             _timer.ONE_SECOND_TICK += Timer_ONE_SECOND_TICK;
 
@@ -71,12 +76,23 @@ namespace CarChase.States
 
             _hudManager.HideAdditional<GameplayHudMediator>();
 
+            _timer.TICK -= Timer_TICK;
             _timer.FIXED_TICK -= Timer_FIXED_TICK;
             _timer.ONE_SECOND_TICK -= Timer_ONE_SECOND_TICK;
 
             _cameraController.SetPosition(Vector3.zero);
 
             DisposeEnemyCars();
+        }
+
+        private void Timer_TICK()
+        {
+            if (_pauseManager.IsPaused)
+            {
+                return;
+            }
+
+            _timerDelayer.Tick();
         }
 
         private void Timer_FIXED_TICK()
@@ -110,6 +126,8 @@ namespace CarChase.States
 
         private void EnemyCar_OnDeath(CarController car)
         {
+            SpawnExplosionAt(car.View.transform.position);
+
             _audioManager.PlayOneShot(AudioSoundType.CarPoliceExplode);
 
             MakeLightShake();
@@ -129,6 +147,8 @@ namespace CarChase.States
 
         private void PlayerCar_OnDeath(CarController car)
         {
+            SpawnExplosionAt(car.View.transform.position);
+
             _audioManager.PlayOneShot(AudioSoundType.CarExplode);
 
             MakeStrongShake();
@@ -138,7 +158,7 @@ namespace CarChase.States
                 _enemyCars[i].SetTarget(null);
             }
 
-            _hudManager.ShowAdditional<GameplayFailureHudMediator>();
+            ShowFailureHudDelayed();
         }
 
         private void PlayerCar_OnDamageTaken()
@@ -200,8 +220,6 @@ namespace CarChase.States
             _enemyCars.Add(enemyCar);
         }
 
-        
-
         private void MakeLightShake()
         {
             var amplitude = Vector3.zero;
@@ -216,6 +234,21 @@ namespace CarChase.States
             amplitude.x = amplitude.y = 0.5f;
             amplitude.z = 10;
             _levelView.CameraShake.MakeShake(0.5f, 10, amplitude);;
+        }
+
+        private void SpawnExplosionAt(Vector3 position)
+        {
+            GameObject.Instantiate(_levelView.ExplosionPrefab, position, Quaternion.identity);
+        }
+
+        private void ShowFailureHudDelayed()
+        {
+            _timerDelayer.DelayAction(1, ShowFailureHud);
+        }
+
+        private void ShowFailureHud()
+        {
+            _hudManager.ShowAdditional<GameplayFailureHudMediator>();
         }
     }
 }
