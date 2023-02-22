@@ -6,6 +6,14 @@ using UnityEngine;
 
 namespace CarChase.Manager
 {
+    public enum PurchaseResultType
+    {
+        AlreadyPurchased,
+        NotFound,
+        NotEnoughMoney,
+        Success,
+    }
+    
     public sealed class CarManager
     {
         [Inject] private CarChaseGameModel _gameModel;
@@ -17,10 +25,11 @@ namespace CarChase.Manager
             return _spriteManager.GetSprite($"Cars/{id}");
         }
 
-        public bool TryPurchaseCar(string id)
+        public bool TryPurchaseCar(string id, out PurchaseResultType result)
         {
             if (IsCarPurchased(id))
             {
+                result = PurchaseResultType.AlreadyPurchased;
                 return false;
             }
 
@@ -28,6 +37,7 @@ namespace CarChase.Manager
             
             if (carIndex == -1)
             {
+                result = PurchaseResultType.NotFound;
                 return false;
             }
 
@@ -35,6 +45,7 @@ namespace CarChase.Manager
 
             if (car.Price > _gameModel.Coins)
             {
+                result = PurchaseResultType.NotEnoughMoney;
                 return false;
             }
 
@@ -42,6 +53,7 @@ namespace CarChase.Manager
             _gameModel.PurchasedCars.Add(car.Id);
             _gameModel.Save();
 
+            result = PurchaseResultType.Success;
             return true;
         }
 

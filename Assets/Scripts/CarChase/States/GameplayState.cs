@@ -79,6 +79,11 @@ namespace CarChase.States
 
         private void Timer_ONE_SECOND_TICK()
         {
+            if (_pauseManager.IsPaused)
+            {
+                return;
+            }
+
             if (_enemyCars.Count <= 1)
             {
                 var enemyCar = _enemySpawner.SpawnOutsideScreen();

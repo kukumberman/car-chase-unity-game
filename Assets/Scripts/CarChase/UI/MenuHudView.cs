@@ -6,6 +6,8 @@ using Game.UI.Hud;
 using Game.States;
 using Injection;
 using CarChase.States;
+using CarChase.Enums;
+using CarChase.Manager;
 using UnityEngine;
 using UnityEngine.UI;
 using Text = TMPro.TextMeshProUGUI;
@@ -97,6 +99,7 @@ namespace CarChase.UI
         [Inject] private CarChaseGameModel _gameModel;
         [Inject] private GameStateManager _gameStateManager;
         [Inject] private HudManager _hudManager;
+        [Inject] private AudioManager _audioManager;
 
         private MenuHudModel _hudModel;
 
@@ -153,6 +156,8 @@ namespace CarChase.UI
 
             _hudModel.IsAudioEnabled = _gameModel.AudioEnabled;
             _hudModel.SetChanged();
+            
+            _audioManager.ToggleVolume(_gameModel.AudioEnabled);
         }
     }
 }

@@ -14,11 +14,14 @@ namespace CarChase.States
         [Inject] private GameStateManager _gameStateManager;
         [Inject] private CarChaseStartBehaviour _game;
         [Inject] private Context _context;
+        [Inject] private AudioManager _audioManager;
 
         public override void Initialize()
         {
             var config = JsonConvert.DeserializeObject<CarChaseGameConfig>(_game.Config.text);
             var gameModel = GameModel.Load<CarChaseGameModel>(config);
+
+            _audioManager.ToggleVolume(gameModel.AudioEnabled);
 
             _context.Install(config);
             _context.Install(gameModel);

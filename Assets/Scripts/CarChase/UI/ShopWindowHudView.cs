@@ -6,6 +6,7 @@ using Game.UI.Hud;
 using Injection;
 using CarChase.Config;
 using CarChase.Manager;
+using CarChase.Enums;
 using UnityEngine;
 using UnityEngine.UI;
 using Text = TMPro.TextMeshProUGUI;
@@ -86,6 +87,8 @@ namespace CarChase.UI
                 _imgStatus.sprite = _spriteStatusLocked;
             }
 
+            _btnPurchase.gameObject.SetActive(!model.IsSelected);
+
             _containerDefault.SetActive(model.IsPurchased);
             _containerPrice.SetActive(!model.IsPurchased);
 
@@ -121,6 +124,7 @@ namespace CarChase.UI
         [Inject] private CarManager _carManager;
         [Inject] private CarChaseGameModel _gameModel;
         [Inject] private CarChaseGameConfig _config;
+        [Inject] private AudioManager _audioManager;
 
         private ShopWindowHudModel _hudModel;
 
@@ -158,11 +162,13 @@ namespace CarChase.UI
 
         private void View_OnNextButtonClicked()
         {
+            _audioManager.PlayOneShot(AudioSoundType.ClickNextOrPrevCar);
             UpdateModelInDirection(_hudModel, +1);
         }
 
         private void View_OnPrevButtonClicked()
         {
+            _audioManager.PlayOneShot(AudioSoundType.ClickNextOrPrevCar);
             UpdateModelInDirection(_hudModel, -1);
         }
 
@@ -174,14 +180,26 @@ namespace CarChase.UI
                 
                 UpdateModel(_hudModel);
                 _hudModel.SetChanged();
+
+                _audioManager.PlayOneShot(AudioSoundType.ClickSelectCar);
+                return;
             }
-            else if (_carManager.TryPurchaseCar(_hudModel.CarId))
+            
+            if (_carManager.TryPurchaseCar(_hudModel.CarId, out var result))
             {
                 _carManager.TrySelectCar(_hudModel.CarId);
 
                 _hudModel.Coins = _gameModel.Coins;
                 UpdateModel(_hudModel);
                 _hudModel.SetChanged();
+
+                _audioManager.PlayOneShot(AudioSoundType.ClickPurchaseCar);
+                return;
+            }
+            
+            if (result == PurchaseResultType.NotEnoughMoney)
+            {
+                _audioManager.PlayOneShot(AudioSoundType.ClickNotEnoughCoins);
             }
         }
 
