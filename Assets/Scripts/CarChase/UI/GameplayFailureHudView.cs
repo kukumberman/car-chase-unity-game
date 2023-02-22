@@ -6,6 +6,7 @@ using Game.UI.Hud;
 using Game.Managers;
 using Injection;
 using CarChase.States;
+using CarChase.Gameplay;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -56,6 +57,8 @@ namespace CarChase.UI
     {
         [Inject] private GameStateManager _gameStateManager;
         [Inject] private HudManager _hudManager;
+        [Inject] private CarChaseGameModel _gameModel;
+        [Inject] private PlayerCarController _playerController;
 
         protected override void Show()
         {
@@ -71,6 +74,8 @@ namespace CarChase.UI
 
         private void View_OnRestartButtonClicked()
         {
+            SavePlayerProgress();
+
             HideSelf();
 
             _gameStateManager.SwitchToState(new GameplayState());
@@ -78,6 +83,8 @@ namespace CarChase.UI
 
         private void View_OnMenuButtonClicked()
         {
+            SavePlayerProgress();
+
             HideSelf();
 
             _gameStateManager.SwitchToState(new GameMenuState());
@@ -86,6 +93,18 @@ namespace CarChase.UI
         private void HideSelf()
         {
             _hudManager.HideAdditional<GameplayFailureHudMediator>();
+        }
+
+        private void SavePlayerProgress()
+        {
+            _gameModel.Coins += _playerController.Coins;
+
+            if (_playerController.Score > _gameModel.MaxScore)
+            {
+                _gameModel.MaxScore = _playerController.Score;
+            }
+
+            _gameModel.Save();
         }
     }
 }

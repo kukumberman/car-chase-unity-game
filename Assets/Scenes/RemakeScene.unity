@@ -1701,6 +1701,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 2408aceea322f7c4381bbefd8d0cb9b1, type: 3}
   - {fileID: 8300000, guid: 68a92873c69d4d847835f9bc602b091f, type: 3}
   - {fileID: 8300000, guid: 996f02a94d7a41744924c5b77115565f, type: 3}
+  - {fileID: 8300000, guid: 0acf36633ba39ec4e92a18e33c3c131c, type: 3}
   _audioBackgroundInMenu: {fileID: 8300000, guid: 2423d5eb52990494a97f4a1cddfd15a6,
     type: 3}
   _audioBackgroundInGameplay: {fileID: 8300000, guid: 5ffa40a506ed9064496485ee0952fdf2,

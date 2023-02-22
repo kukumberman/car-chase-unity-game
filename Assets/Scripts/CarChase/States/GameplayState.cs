@@ -53,6 +53,7 @@ namespace CarChase.States
             _playerCar.CurrentHealth = _playerCar.MaxHealth = kPlayerMaxHealth;
             _playerCar.OnDeath += PlayerCar_OnDeath;
             _playerCar.OnDamageTaken += PlayerCar_OnDamageTaken;
+            _playerCar.View.OnCollisionWithPickupItem += PlayerView_OnCollisionWithPickupItem;
 
             _cameraController = _levelView.CameraController;
             _cameraController.SetPosition(Vector3.zero);
@@ -72,6 +73,7 @@ namespace CarChase.States
         {
             _levelView.AudioPoliceSiren.Stop();
 
+            _playerCar.View.OnCollisionWithPickupItem += PlayerView_OnCollisionWithPickupItem;
             _playerCar.OnDamageTaken -= PlayerCar_OnDamageTaken;
             _playerCar.OnDeath -= PlayerCar_OnDeath;
             _playerCar.Dispose();
@@ -121,8 +123,6 @@ namespace CarChase.States
             if (!_playerCar.IsDead())
             {
                 _playerCar.Score += 1;
-                //test
-                _playerCar.Coins += 10;
             }
         }
 
@@ -168,6 +168,20 @@ namespace CarChase.States
             _audioManager.PlayOneShot(AudioSoundType.CarHit);
 
             MakeLightShake();
+        }
+
+        private void PlayerView_OnCollisionWithPickupItem(PickupItemView item)
+        {
+            switch (item.ItemType)
+            {
+                case PickupItemType.Coin:
+                    GameObject.Destroy(item.gameObject);
+                    _audioManager.PlayOneShot(AudioSoundType.PickupCoin);
+                    _playerCar.Coins += 10;
+                    break;
+                default:
+                    break;
+            }
         }
 
         private void HandleUpdate()

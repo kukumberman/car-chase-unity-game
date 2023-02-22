@@ -87,7 +87,7 @@ namespace CarChase.Gameplay
 
             if (IsAlmostDead())
             {
-                View.ParticleSystem.SetActive(true);
+                View.TryPlayFireParticle();
             }
         }
 

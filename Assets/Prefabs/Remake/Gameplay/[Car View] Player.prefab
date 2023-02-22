@@ -70,7 +70,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Props: {fileID: 11400000, guid: 5720be5fcce28a94dafd8afb12dcf1f0, type: 2}
   Rigidbody: {fileID: 1342093277006853555}
-  ParticleSystem: {fileID: 0}
   _hitZone: {fileID: 1342093277097401954}
   _cars:
   - {fileID: 2431041575781029367}

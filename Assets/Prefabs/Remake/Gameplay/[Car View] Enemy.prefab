@@ -217,8 +217,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Props: {fileID: 11400000, guid: e836f9ecf384f9c41b53b092160bb57e, type: 2}
   Rigidbody: {fileID: 6198054013139472207}
-  ParticleSystem: {fileID: 665318578963747629}
   _hitZone: {fileID: 3818858444778479276}
+  _cars:
+  - {fileID: 1538618606943491071}
 --- !u!114 &2336313831846533560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -419,12 +420,6 @@ PrefabInstance:
 --- !u!4 &665318578963747628 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2818504635272203781, guid: b91808e61b5a320459759861584a4753,
-    type: 3}
-  m_PrefabInstance: {fileID: 3325618812453854505}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &665318578963747629 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2818504635272203780, guid: b91808e61b5a320459759861584a4753,
     type: 3}
   m_PrefabInstance: {fileID: 3325618812453854505}
   m_PrefabAsset: {fileID: 0}

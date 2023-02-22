@@ -1,10 +1,13 @@
 using System;
+using CarChase.Level;
 using UnityEngine;
 
 namespace CarChase.Gameplay
 {
     public sealed class CarView : MonoBehaviour
     {
+        public event Action<PickupItemView> OnCollisionWithPickupItem;
+
         public CarController Controller;
 
         [SerializeField]
@@ -14,14 +17,12 @@ namespace CarChase.Gameplay
         public Rigidbody2D Rigidbody;
 
         [SerializeField]
-        public GameObject ParticleSystem;
-
-        [SerializeField]
         private Transform _hitZone;
 
         [SerializeField]
         private GameObject[] _cars;
 
+#if UNITY_EDITOR
         private void OnDrawGizmos()
         {
             if (_hitZone == null)
@@ -38,6 +39,15 @@ namespace CarChase.Gameplay
             Gizmos.color = collider != null ? Color.red : Color.white;
             Gizmos.matrix = Matrix4x4.TRS(position, Quaternion.AngleAxis(angle, Vector3.forward), size);
             Gizmos.DrawWireCube(Vector3.zero, Vector3.one);
+        }
+#endif
+
+        private void OnTriggerEnter2D(Collider2D collision)
+        {
+            if (collision.TryGetComponent<PickupItemView>(out var pickupItem))
+            {
+                OnCollisionWithPickupItem.SafeInvoke(pickupItem);
+            }
         }
 
         public bool CheckCollision(out CarController result)
@@ -84,6 +94,24 @@ namespace CarChase.Gameplay
             for (int i = 0; i < _cars.Length; i++)
             {
                 _cars[i].SetActive(i == index);
+            }
+        }
+
+        public void TryPlayFireParticle()
+        {
+            for (int i = 0; i < _cars.Length; i++)
+            {
+                if (_cars[i].activeSelf)
+                {
+                    var particle = _cars[i].GetComponentInChildren<ParticleSystem>(true);
+                    
+                    if (particle != null)
+                    {
+                        particle.gameObject.SetActive(true);
+                    }
+                    
+                    break;
+                }
             }
         }
     }
