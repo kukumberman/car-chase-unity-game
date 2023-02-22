@@ -8,10 +8,7 @@ namespace CarChase.Gameplay
         public CarController Controller;
 
         [SerializeField]
-        public float TurnSpeed;
-        
-        [SerializeField]
-        public float MoveSpeed;
+        public CarProperties Props;
 
         [SerializeField]
         public Rigidbody2D Rigidbody;
@@ -21,6 +18,9 @@ namespace CarChase.Gameplay
 
         [SerializeField]
         private Transform _hitZone;
+
+        [SerializeField]
+        private GameObject[] _cars;
 
         private void OnDrawGizmos()
         {
@@ -68,6 +68,23 @@ namespace CarChase.Gameplay
             }
 
             return false;
+        }
+
+        public void ShowSkin(string id)
+        {
+            var index = Array.FindIndex(_cars, car => car.gameObject.name == id);
+
+            if (index == -1)
+            {
+                index = 0;
+
+                Debug.LogWarning($"Skin with id [{id}] not found, used first element instead");
+            }
+
+            for (int i = 0; i < _cars.Length; i++)
+            {
+                _cars[i].SetActive(i == index);
+            }
         }
     }
 }

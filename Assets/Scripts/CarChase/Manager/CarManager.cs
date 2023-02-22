@@ -20,6 +20,11 @@ namespace CarChase.Manager
         [Inject] private CarChaseGameConfig _config;
         [Inject] private SpriteManager _spriteManager;
 
+        public string GetSelectedCarId()
+        {
+            return _gameModel.SelectedCar;
+        }
+
         public Sprite GetCarSprite(string id)
         {
             return _spriteManager.GetSprite($"Cars/{id}");

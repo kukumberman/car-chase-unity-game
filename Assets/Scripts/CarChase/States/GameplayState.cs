@@ -24,6 +24,7 @@ namespace CarChase.States
         [Inject] private Timer _timer;
         [Inject] private Context _context;
         [Inject] private AudioManager _audioManager;
+        [Inject] private CarManager _carManager;
 
         private TimerDelayer _timerDelayer;
         private EnemyCarSpawner _enemySpawner;
@@ -47,6 +48,7 @@ namespace CarChase.States
             _timer.ONE_SECOND_TICK += Timer_ONE_SECOND_TICK;
 
             var playerView = GameObject.Instantiate(_levelView.PlayerCarPrefab, _levelView.StartPoint.position, _levelView.StartPoint.rotation);
+            playerView.ShowSkin(_carManager.GetSelectedCarId());
             _playerCar = new PlayerCarController(playerView);
             _playerCar.CurrentHealth = _playerCar.MaxHealth = kPlayerMaxHealth;
             _playerCar.OnDeath += PlayerCar_OnDeath;

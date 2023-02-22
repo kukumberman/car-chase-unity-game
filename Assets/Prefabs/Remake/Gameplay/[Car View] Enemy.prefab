@@ -215,8 +215,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f470c7a5f1bc6b41b35fe535cf8fecb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TurnSpeed: 1
-  MoveSpeed: 9
+  Props: {fileID: 11400000, guid: e836f9ecf384f9c41b53b092160bb57e, type: 2}
   Rigidbody: {fileID: 6198054013139472207}
   ParticleSystem: {fileID: 665318578963747629}
   _hitZone: {fileID: 3818858444778479276}

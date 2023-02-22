@@ -39,9 +39,9 @@ namespace CarChase.Gameplay
         {
             CalculateMoveDirection();
 
-            View.Rigidbody.rotation -= _steeringInput * View.TurnSpeed;
+            View.Rigidbody.rotation -= _steeringInput * View.Props.TurnSpeed;
 
-            Vector2 dir = View.transform.up * View.MoveSpeed * _accelerationInput;
+            Vector2 dir = View.transform.up * View.Props.MoveSpeed * _accelerationInput;
             View.Rigidbody.MovePosition(View.Rigidbody.position + dir * Time.fixedDeltaTime);
         }
 
