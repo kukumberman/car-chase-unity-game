@@ -10,6 +10,7 @@ using CarChase.Gameplay;
 using CarChase.Manager;
 using CarChase.Enums;
 using UnityEngine;
+using CarChase.Config;
 
 namespace CarChase.States
 {
@@ -25,11 +26,13 @@ namespace CarChase.States
         [Inject] private Context _context;
         [Inject] private AudioManager _audioManager;
         [Inject] private CarManager _carManager;
+        [Inject] private CarChaseGameConfig _config;
 
         private TimerDelayer _timerDelayer;
         private EnemyCarSpawner _enemySpawner;
         private PlayerCarController _playerCar;
         private CameraController _cameraController;
+        private PickableItemSpawner _coinSpawner;
 
         private List<EnemyCarController> _enemyCars = new();
 
@@ -67,10 +70,14 @@ namespace CarChase.States
             _hudManager.ShowAdditional<GameplayHudMediator>();
 
             SpawnTempEnemy();
+
+            _coinSpawner = new PickableItemSpawner(_levelView.PickableCoin, _context);
         }
 
         public override void Dispose()
         {
+            _coinSpawner.Dispose();
+
             _levelView.AudioPoliceSiren.Stop();
 
             _playerCar.View.OnCollisionWithPickupItem += PlayerView_OnCollisionWithPickupItem;
@@ -97,6 +104,8 @@ namespace CarChase.States
             }
 
             _timerDelayer.Tick();
+
+            _coinSpawner.DoUpdate();
         }
 
         private void Timer_FIXED_TICK()
@@ -123,6 +132,8 @@ namespace CarChase.States
             if (!_playerCar.IsDead())
             {
                 _playerCar.Score += 1;
+
+                _coinSpawner.Spawn();
             }
         }
 
@@ -177,7 +188,7 @@ namespace CarChase.States
                 case PickupItemType.Coin:
                     GameObject.Destroy(item.gameObject);
                     _audioManager.PlayOneShot(AudioSoundType.PickupCoin);
-                    _playerCar.Coins += 10;
+                    _playerCar.Coins += _config.PickupCoinsAmount;
                     break;
                 default:
                     break;

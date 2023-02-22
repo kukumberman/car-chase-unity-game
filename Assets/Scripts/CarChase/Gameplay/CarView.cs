@@ -70,6 +70,13 @@ namespace CarChase.Gameplay
                 return false;
             }
 
+            //test - just for note (fixes nullref exception)
+            //happens when car collides with collider with no rigidbody on it (in this case - pickable coin)
+            if (collider.attachedRigidbody == null)
+            {
+                return false;
+            }
+
             if (collider.attachedRigidbody.TryGetComponent<CarView>(out var carView))
             {
                 result = carView.Controller;

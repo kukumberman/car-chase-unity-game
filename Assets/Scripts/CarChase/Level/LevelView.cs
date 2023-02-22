@@ -29,6 +29,9 @@ namespace CarChase.Level
         [SerializeField]
         public GameObject ExplosionPrefab;
 
+        [SerializeField]
+        public PickupItemView PickableCoin;
+
         [Header("Camera")]
         [SerializeField]
         public CameraController CameraController;

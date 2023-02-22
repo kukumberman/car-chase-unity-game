@@ -1673,6 +1673,8 @@ MonoBehaviour:
     type: 3}
   ExplosionPrefab: {fileID: 5720491909354001985, guid: 4399f70801445df4aa77854b1a82e2b5,
     type: 3}
+  PickableCoin: {fileID: 6693414849537244343, guid: 0417b8ce565fb2c45a5b012e5313d3ec,
+    type: 3}
   CameraController: {fileID: 1461419422}
   CameraShake: {fileID: 1331573436}
   AudioPoliceSiren: {fileID: 1603269898}
