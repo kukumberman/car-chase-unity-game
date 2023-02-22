@@ -157,6 +157,7 @@ GameObject:
   - component: {fileID: 6198054013139472204}
   - component: {fileID: 6198054013139472207}
   - component: {fileID: 6198054013139472206}
+  - component: {fileID: 2336313831846533560}
   m_Layer: 0
   m_Name: '[Car View] Enemy'
   m_TagString: Untagged
@@ -219,6 +220,23 @@ MonoBehaviour:
   Rigidbody: {fileID: 6198054013139472207}
   ParticleSystem: {fileID: 665318578963747629}
   _hitZone: {fileID: 3818858444778479276}
+--- !u!114 &2336313831846533560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6198054013139472201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a803c85ab9fef348b56bb1aa52a8642, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SpriteRenderer: {fileID: 7607616634818951294}
+  m_FramesPerSecond: 4
+  m_Sprites:
+  - {fileID: 21300000, guid: 1a919ab6c2b729d4395430615deeeea9, type: 3}
+  - {fileID: 21300000, guid: a6e948911cad05042a1880679e791249, type: 3}
 --- !u!1 &7637314402474946656
 GameObject:
   m_ObjectHideFlags: 0

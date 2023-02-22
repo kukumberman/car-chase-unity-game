@@ -8,6 +8,7 @@ namespace CarChase.Gameplay
     {
         public event Action OnHealthChanged;
         public event Action<CarController> OnDeath;
+        public event Action OnDamageTaken;
 
         public int CurrentHealth;
         public int MaxHealth;
@@ -72,6 +73,8 @@ namespace CarChase.Gameplay
         private void TakeDamageImmediately()
         {
             CurrentHealth = Mathf.Max(CurrentHealth - 1, 0);
+
+            OnDamageTaken.SafeInvoke();
 
             if (IsDead())
             {

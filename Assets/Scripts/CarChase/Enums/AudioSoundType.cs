@@ -7,5 +7,8 @@ namespace CarChase.Enums
         ClickPurchaseCar,
         ClickNotEnoughCoins,
         ClickNextOrPrevCar,
+        CarHit,
+        CarExplode,
+        CarPoliceExplode,
     }
 }

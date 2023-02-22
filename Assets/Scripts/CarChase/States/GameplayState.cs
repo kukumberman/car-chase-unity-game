@@ -7,6 +7,7 @@ using CarChase.Level;
 using CarChase.UI;
 using CarChase.Gameplay;
 using CarChase.Manager;
+using CarChase.Enums;
 using UnityEngine;
 
 namespace CarChase.States
@@ -31,6 +32,8 @@ namespace CarChase.States
 
         public override void Initialize()
         {
+            _levelView.AudioPoliceSiren.Play();
+
             _audioManager.EnterGameplay();
 
             _levelView.CarsContainer.SetActive(false);
@@ -42,6 +45,7 @@ namespace CarChase.States
             _playerCar = new PlayerCarController(playerView);
             _playerCar.CurrentHealth = _playerCar.MaxHealth = kPlayerMaxHealth;
             _playerCar.OnDeath += PlayerCar_OnDeath;
+            _playerCar.OnDamageTaken += PlayerCar_OnDamageTaken;
 
             _cameraController = _levelView.CameraController;
             _cameraController.SetPosition(Vector3.zero);
@@ -59,6 +63,9 @@ namespace CarChase.States
 
         public override void Dispose()
         {
+            _levelView.AudioPoliceSiren.Stop();
+
+            _playerCar.OnDamageTaken -= PlayerCar_OnDamageTaken;
             _playerCar.OnDeath -= PlayerCar_OnDeath;
             _playerCar.Dispose();
 
@@ -87,7 +94,7 @@ namespace CarChase.States
                 return;
             }
 
-            if (_enemyCars.Count <= 1)
+            if (!_playerCar.IsDead() && _enemyCars.Count <= 1)
             {
                 var enemyCar = _enemySpawner.SpawnOutsideScreen();
                 ApplyEnemyDefaults(enemyCar);
@@ -103,21 +110,42 @@ namespace CarChase.States
 
         private void EnemyCar_OnDeath(CarController car)
         {
+            _audioManager.PlayOneShot(AudioSoundType.CarPoliceExplode);
+
+            MakeLightShake();
+
             var enemyCar = car as EnemyCarController;
             _enemyCars.Remove(enemyCar);
 
             car.OnDeath -= EnemyCar_OnDeath;
+            car.OnDamageTaken -= EnemyCar_OnDamageTaken;
             car.Dispose();
+        }
+
+        private void EnemyCar_OnDamageTaken()
+        {
+            _audioManager.PlayOneShot(AudioSoundType.CarHit);
         }
 
         private void PlayerCar_OnDeath(CarController car)
         {
+            _audioManager.PlayOneShot(AudioSoundType.CarExplode);
+
+            MakeStrongShake();
+
             for (int i = 0; i < _enemyCars.Count; i++)
             {
                 _enemyCars[i].SetTarget(null);
             }
 
             _hudManager.ShowAdditional<GameplayFailureHudMediator>();
+        }
+
+        private void PlayerCar_OnDamageTaken()
+        {
+            _audioManager.PlayOneShot(AudioSoundType.CarHit);
+
+            MakeLightShake();
         }
 
         private void HandleUpdate()
@@ -147,6 +175,7 @@ namespace CarChase.States
             {
                 var enemyCar = _enemyCars[i];
                 enemyCar.OnDeath -= EnemyCar_OnDeath;
+                enemyCar.OnDamageTaken -= EnemyCar_OnDamageTaken;
                 _enemyCars.RemoveAt(i);
                 enemyCar.Dispose();
             }
@@ -165,9 +194,28 @@ namespace CarChase.States
         {
             enemyCar.CurrentHealth = enemyCar.MaxHealth = kEnemyMaxHealth;
             enemyCar.OnDeath += EnemyCar_OnDeath;
+            enemyCar.OnDamageTaken += EnemyCar_OnDamageTaken;
             enemyCar.SetTarget(_playerCar.View);
             
             _enemyCars.Add(enemyCar);
+        }
+
+        
+
+        private void MakeLightShake()
+        {
+            var amplitude = Vector3.zero;
+            amplitude.x = amplitude.y = 0.25f;
+            amplitude.z = 5;
+            _levelView.CameraShake.MakeShake(0.5f, 10, amplitude);
+        }
+
+        private void MakeStrongShake()
+        {
+            var amplitude = Vector3.zero;
+            amplitude.x = amplitude.y = 0.5f;
+            amplitude.z = 10;
+            _levelView.CameraShake.MakeShake(0.5f, 10, amplitude);;
         }
     }
 }

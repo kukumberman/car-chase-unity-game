@@ -25,6 +25,12 @@ namespace CarChase.Level
         [SerializeField]
         public CameraController CameraController;
 
+        [SerializeField]
+        public CameraShake CameraShake;
+
+        [SerializeField]
+        public AudioSource AudioPoliceSiren;
+
         public void UpdateCars(Sprite[] sprites)
         {
             for (int i = 0; i < _cars.Length; i++)
