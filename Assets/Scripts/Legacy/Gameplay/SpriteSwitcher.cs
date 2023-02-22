@@ -10,7 +10,19 @@ public class SpriteSwitcher : MonoBehaviour
 
     private int m_CurrentIndex = 0;
 
-    private IEnumerator Start()
+    private Coroutine _coroutine;
+
+    private void OnEnable()
+    {
+        _coroutine = StartCoroutine(Routine());
+    }
+
+    private void OnDisable()
+    {
+        StopCoroutine(_coroutine);
+    }
+
+    private IEnumerator Routine()
     {
         var wait = new WaitForSeconds(1f / m_FramesPerSecond);
 
@@ -21,5 +33,4 @@ public class SpriteSwitcher : MonoBehaviour
             yield return wait;
 		}
     }
-    
 }

@@ -1,16 +1,21 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Core;
 using Game.Core.UI;
 using Game.Managers;
 using Game.UI.Hud;
 using Game.States;
+using Game.Utilities;
 using Injection;
 using CarChase.States;
-using CarChase.Enums;
 using CarChase.Manager;
+using CarChase.Level;
+using CarChase.Config;
 using UnityEngine;
 using UnityEngine.UI;
 using Text = TMPro.TextMeshProUGUI;
+using Random = System.Random;
 
 namespace CarChase.UI
 {
@@ -27,6 +32,7 @@ namespace CarChase.UI
         public event Action OnLeaderboardButtonClicked;
         public event Action OnAboutButtonClicked;
         public event Action OnAudioButtonClicked;
+        public event Action OnRandomizeButtonClicked;
 
         [SerializeField] private Text _txtMaxScore;
 
@@ -35,6 +41,7 @@ namespace CarChase.UI
         [SerializeField] private Button _btnShop;
         [SerializeField] private Button _btnLeaderboard;
         [SerializeField] private Button _btnAbout;
+        [SerializeField] private Button _btnRandomize;
 
         [Space]
         [SerializeField] private Button _btnAudio;
@@ -51,6 +58,7 @@ namespace CarChase.UI
             _btnLeaderboard.onClick.AddListener(ButtonLeaderboardClickHandler);
             _btnAbout.onClick.AddListener(ButtonAboutClickHandler);
             _btnAudio.onClick.AddListener(ButtonAudioClickHandler);
+            _btnRandomize.onClick.AddListener(ButtonRandomizeClickHandler);
         }
 
         protected override void OnDisable()
@@ -60,6 +68,7 @@ namespace CarChase.UI
             _btnLeaderboard.onClick.RemoveListener(ButtonLeaderboardClickHandler);
             _btnAbout.onClick.RemoveListener(ButtonAboutClickHandler);
             _btnAudio.onClick.RemoveListener(ButtonAudioClickHandler);
+            _btnRandomize.onClick.RemoveListener(ButtonRandomizeClickHandler);
         }
 
         protected override void OnModelChanged(MenuHudModel model)
@@ -92,6 +101,11 @@ namespace CarChase.UI
         {
             OnAudioButtonClicked.SafeInvoke();
         }
+
+        private void ButtonRandomizeClickHandler()
+        {
+            OnRandomizeButtonClicked.SafeInvoke();
+        }
     }
 
     public sealed class MenuHudMediator : Mediator<MenuHudView>
@@ -100,6 +114,9 @@ namespace CarChase.UI
         [Inject] private GameStateManager _gameStateManager;
         [Inject] private HudManager _hudManager;
         [Inject] private AudioManager _audioManager;
+        [Inject] private LevelView _levelView;
+        [Inject] private CarChaseGameConfig _config;
+        [Inject] private CarManager _carManager;
 
         private MenuHudModel _hudModel;
 
@@ -110,6 +127,7 @@ namespace CarChase.UI
             _view.OnLeaderboardButtonClicked += View_OnLeaderboardButtonClicked;
             _view.OnAboutButtonClicked += View_OnAboutButtonClicked;
             _view.OnAudioButtonClicked += View_OnAudioButtonClicked;
+            _view.OnRandomizeButtonClicked += View_OnRandomizeButtonClicked;
 
             _hudModel = new MenuHudModel
             {
@@ -118,6 +136,8 @@ namespace CarChase.UI
             };
 
             _view.Model = _hudModel;
+
+            RandomizeCarsInMenu();
         }
 
         protected override void Hide()
@@ -127,6 +147,7 @@ namespace CarChase.UI
             _view.OnLeaderboardButtonClicked -= View_OnLeaderboardButtonClicked;
             _view.OnAboutButtonClicked -= View_OnAboutButtonClicked;
             _view.OnAudioButtonClicked -= View_OnAudioButtonClicked;
+            _view.OnRandomizeButtonClicked -= View_OnRandomizeButtonClicked;
         }
 
         private void View_OnPlayButtonClicked()
@@ -158,6 +179,22 @@ namespace CarChase.UI
             _hudModel.SetChanged();
             
             _audioManager.ToggleVolume(_gameModel.AudioEnabled);
+        }
+
+        private void View_OnRandomizeButtonClicked()
+        {
+            RandomizeCarsInMenu();
+        }
+
+        private void RandomizeCarsInMenu()
+        {
+            var random = new Random(DateTime.Now.Millisecond);
+            var ids = new List<string>(_config.Cars.Select(cfgCar => cfgCar.Id));
+
+            var sprites = ids.Select(id => _carManager.GetCarSprite(id)).ToArray();
+            sprites.Shuffle(random);
+
+            _levelView.UpdateCars(sprites);
         }
     }
 }
