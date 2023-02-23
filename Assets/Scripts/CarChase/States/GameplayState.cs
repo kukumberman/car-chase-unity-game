@@ -72,10 +72,14 @@ namespace CarChase.States
             SpawnTempEnemy();
 
             _coinSpawner = new PickableItemSpawner(_levelView.PickableCoin, _context);
+
+            _timer.DRAW_GIZMOS += Timer_DRAW_GIZMOS;
         }
 
         public override void Dispose()
         {
+            _timer.DRAW_GIZMOS -= Timer_DRAW_GIZMOS;
+
             _coinSpawner.Dispose();
 
             _levelView.AudioPoliceSiren.Stop();
@@ -94,6 +98,16 @@ namespace CarChase.States
             _cameraController.SetPosition(Vector3.zero);
 
             DisposeEnemyCars();
+        }
+
+        private void Timer_DRAW_GIZMOS()
+        {
+            var position = _playerCar.View.transform.position;
+            var cameraRadius = _enemySpawner.CalculateCameraRadius();
+            var spawnRadius = _enemySpawner.CalculateSpawnRadius();
+            
+            Gizmos.DrawWireSphere(position, cameraRadius);
+            Gizmos.DrawWireSphere(position, spawnRadius);
         }
 
         private void Timer_TICK()

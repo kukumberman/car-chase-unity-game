@@ -27,13 +27,7 @@ namespace CarChase.Gameplay
 
         private Vector3 RandomizedPosition()
         {
-            var camera = _gameView.Camera;
-
-            Vector2 cameraSize = Vector2.zero;
-            cameraSize.y = camera.orthographicSize * 2;
-            cameraSize.x = camera.aspect * cameraSize.y;
-
-            float radius = Mathf.Max(cameraSize.x * 0.5f, cameraSize.y * 0.5f);
+            var radius = CalculateSpawnRadius();
 
             int segmentCount = 8;
             int sideIndex = Random.Range(0, segmentCount) + 1;
@@ -46,6 +40,24 @@ namespace CarChase.Gameplay
             pos += _player.View.transform.position;
 
             return pos;
+        }
+
+        public float CalculateCameraRadius()
+        {
+            var camera = _gameView.Camera;
+
+            Vector2 cameraSize = Vector2.zero;
+            cameraSize.y = camera.orthographicSize * 2;
+            cameraSize.x = camera.aspect * cameraSize.y;
+
+            float radius = Mathf.Max(cameraSize.x * 0.5f, cameraSize.y * 0.5f);
+            return radius;
+        }
+
+        public float CalculateSpawnRadius()
+        {
+            var radius = CalculateCameraRadius();
+            return radius + radius * 0.5f;
         }
     }
 }
