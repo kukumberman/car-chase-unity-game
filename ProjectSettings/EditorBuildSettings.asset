@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Dima.Core/Scenes/Webgl Start Scene.unity
+    guid: ef3a7ebdb9eefe24c921bbc84948d779
+  - enabled: 1
+    path: Assets/Dima.Core/Scenes/IpAddressValidate Scene.unity
+    guid: 89228c56f1727504cae2e15e8ba59f67
+  - enabled: 1
     path: Assets/Scenes/RemakeScene.unity
     guid: 6f3fc93eb7e942e4e8519c07e3d0ac3f
   m_configObjects: {}
