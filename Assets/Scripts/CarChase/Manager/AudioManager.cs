@@ -25,6 +25,8 @@ namespace CarChase.Manager
         [SerializeField] private AudioClip _audioBackgroundInMenu;
         [SerializeField] private AudioClip _audioBackgroundInGameplay;
 
+        private Coroutine[] _coroutines = new Coroutine[2];
+
         public void PlayOneShot(AudioClip clip)
         {
             _audioSource.PlayOneShot(clip);
@@ -72,8 +74,10 @@ namespace CarChase.Manager
             _audioFirst.clip = _audioBackgroundInMenu;
             _audioSecond.clip = _audioBackgroundInGameplay;
 
-            StartCoroutine(FadeIn(_audioFirst, kCrossFadeDurationInSeconds));
-            StartCoroutine(FadeOut(_audioSecond, kCrossFadeDurationInSeconds));
+            TryDisposeCoroutines();
+
+            _coroutines[0] = StartCoroutine(FadeIn(_audioFirst, kCrossFadeDurationInSeconds));
+            _coroutines[1] = StartCoroutine(FadeOut(_audioSecond, kCrossFadeDurationInSeconds));
         }
 
         public void EnterGameplay()
@@ -81,8 +85,21 @@ namespace CarChase.Manager
             _audioFirst.clip = _audioBackgroundInMenu;
             _audioSecond.clip = _audioBackgroundInGameplay;
 
-            StartCoroutine(FadeOut(_audioFirst, kCrossFadeDurationInSeconds));
-            StartCoroutine(FadeIn(_audioSecond, kCrossFadeDurationInSeconds));
+            TryDisposeCoroutines();
+
+            _coroutines[0] = StartCoroutine(FadeOut(_audioFirst, kCrossFadeDurationInSeconds));
+            _coroutines[1] = StartCoroutine(FadeIn(_audioSecond, kCrossFadeDurationInSeconds));
+        }
+
+        private void TryDisposeCoroutines()
+        {
+            foreach (var c in _coroutines)
+            {
+                if (c != null)
+                {
+                    StopCoroutine(c);
+                }
+            }
         }
 
         private static IEnumerator FadeOut(AudioSource audioSource, float duration)
